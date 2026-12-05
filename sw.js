@@ -31,7 +31,7 @@ self.addEventListener('fetch',e=>{
     if(SV.test(u.pathname))e.respondWith(dataFirst(r));
     else if(r.mode==='navigate')e.respondWith(netFirst(r,4000));
     else if(/\.(json|webmanifest|png|js)$/i.test(u.pathname))e.respondWith(netFirst(r));
-  }else if(/^(www\.gstatic\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)$/.test(u.hostname)&&!u.pathname.includes('/firestore/')){
+  }else if(/^(www\.gstatic\.com|fonts\.googleapis\.com|fonts\.gstatic\.com|cdnjs\.cloudflare\.com)$/.test(u.hostname)&&!u.pathname.includes('/firestore/')){
     e.respondWith(cacheFirst(r));
   }
 });
