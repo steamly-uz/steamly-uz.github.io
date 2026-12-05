@@ -2243,7 +2243,21 @@ const g=i=>document.getElementById(i),dlg=g('bk'),R=g('bkR'),list=g('bkList'),ms
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 list.innerHTML=BOOKS.map(([grp,bs])=>'<div class="bkg"><h3>'+esc(grp)+'</h3><div class="bkl">'+
   bs.map(([f,n,id])=>'<button class="bki" type="button" data-b="'+id+'" data-n="'+esc(n)+'"><small>'+esc(f)+'</small><span class="nt">'+esc(n)+'</span></button>').join('')+'</div></div>').join('');
-let lib=null,doc=null,task=null,io=null,zoom=1,pages=[],tok=0;
+let lib=null,doc=null,task=null,io=null,zoom=1,pages=[],tok=0,wk=null,rtr=null;
+/* kitob fayllari hajmi (build.py yangilaydi): bilinsa, sinov so'rovisiz darrov kerakli bo'laklar so'raladi */
+const KSZ={"a-bio":40181734,"a-chem":39650098,"a-cs":36093053,"a-math-p1":45097460,"a-math-pure":26414927,"a-phys":52331872,"c-bio":24183375,"c-chem":76410405,"c-cs":15535922,"c-math-ext":37612424,"c-math-pem":83028585,"c-phys":39027215,"e-bio":51055809,"e-chem":54026315,"e-cs":62536704,"e-math-1":5797757,"e-math-2":20093967,"e-phys":28825161};
+const CS=65536;
+const worker=pj=>wk||(wk=new pj.PDFWorker());
+function warm(){loadLib().then(worker).catch(()=>{})}
+function rangeSrc(pj,url,len,fail){
+  const ac=new AbortController(),get=(a,b)=>fetch(url,{headers:{Range:'bytes='+a+'-'+(b-1)},signal:ac.signal}).then(r=>{if(r.status!==206)throw new Error('range '+r.status);return r.arrayBuffer()}).then(x=>new Uint8Array(x));
+  const tS=Math.floor((len-1)/CS)*CS,tail=get(tS,len),head=get(0,Math.min(CS,len));
+  tail.catch(()=>{});head.catch(()=>{});
+  const T=new pj.PDFDataRangeTransport(len,null);T.ac=ac;
+  T.requestDataRange=(a,b)=>{(a>=tS?tail.then(u=>u.subarray(a-tS,b-tS)):b<=CS?head.then(u=>u.subarray(a,b)):get(a,b).catch(()=>get(a,b)))
+    .then(u=>{if(!ac.signal.aborted)T.onDataRange(a,u)},e=>{if(!ac.signal.aborted)fail(e)})};
+  return T;
+}
 function loadLib(){
   if(lib)return lib;
   lib=new Promise((ok,no)=>{const s=document.createElement('script');s.src=PDFJS+'pdf.min.js';
@@ -2252,7 +2266,7 @@ function loadLib(){
   return lib;
 }
 function view(mode){list.hidden=mode!=='list';R.hidden=mode!=='read';msg.hidden=mode!=='msg';g('bkBack').hidden=mode==='list';g('bkNav').hidden=mode!=='read'}
-async function closeDoc(){tok++;if(io){io.disconnect();io=null}R.innerHTML='';pages=[];
+async function closeDoc(){tok++;if(rtr){rtr.ac.abort();rtr=null}if(io){io.disconnect();io=null}R.innerHTML='';pages=[];
   const d=doc,t=task;doc=null;task=null;try{if(d)await d.destroy();else if(t)await t.destroy()}catch(e){}}
 function size(){const w=Math.min(R.clientWidth-16,900)*zoom;pages.forEach(p=>{p.el.style.width=w+'px';p.el.style.height=w*p.r+'px';if(p.c){p.c.remove();p.c=null}});
   pages.forEach(p=>{if(p.vis)draw(p)})}
@@ -2266,11 +2280,12 @@ async function draw(p){
     if(my!==tok||!p.vis||p.c)return;p.el.prepend(c);p.c=c;
   }catch(e){if(my===tok)console.error(e)}finally{p.busy=false}
 }
-async function open(id,name){
+async function open(id,name,plain){
   await closeDoc();const my=tok;g('bkT').textContent=name;g('bkT').classList.add('nt');view('msg');msg.textContent='Kitob ochilmoqda…';
   try{
     const pj=await loadLib();if(my!==tok)return;
-    task=pj.getDocument({url:'kitob/'+id+'.pdf',disableAutoFetch:true,disableStream:true,rangeChunkSize:524288});
+    const url='kitob/'+id+'.pdf',len=plain?0:KSZ[id],bad=()=>{if(my!==tok)return;if(!plain&&!doc){open(id,name,true);return}closeDoc();view('msg');msg.textContent="Kitobni ochib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring."};
+    task=pj.getDocument(Object.assign({disableAutoFetch:true,disableStream:true,rangeChunkSize:CS,worker:worker(pj)},len?{range:rtr=rangeSrc(pj,url,len,bad)}:{url}));
     const d=await task.promise;if(my!==tok){d.destroy();return}doc=d;
     const v=(await d.getPage(1)).getViewport({scale:1}),r=v.height/v.width;
     g('bkN').textContent='/ '+d.numPages;g('bkPg').max=d.numPages;g('bkPg').value=1;
@@ -2283,7 +2298,7 @@ async function open(id,name){
   }catch(e){if(my!==tok)return;console.error(e);view('msg');
     msg.textContent="Kitobni ochib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring."}
 }
-const show=()=>{view('list');g('bkT').classList.remove('nt');g('bkT').textContent='Kitoblar';document.body.classList.add('bkopen');if(!dlg.open)dlg.showModal()};
+const show=()=>{view('list');g('bkT').classList.remove('nt');g('bkT').textContent='Kitoblar';document.body.classList.add('bkopen');if(!dlg.open)dlg.showModal();warm()};
 g('bkBtn').addEventListener('click',show);
 list.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b)open(b.dataset.b,b.dataset.n)});
 g('bkBack').addEventListener('click',async()=>{await closeDoc();view('list');g('bkT').classList.remove('nt');g('bkT').textContent='Kitoblar';dlg.scrollTop=0});
