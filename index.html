@@ -664,7 +664,7 @@ body.out .wrap{margin-top:-58px}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
-<script src="savollar-7f9b7b496d.js"></script>
+<script>window.__DATA={};window.__SVM={"edx-math":{"f":"s/edx-math.7935a5bb82.js","n":2252},"cam-phys-as":{"f":"s/cam-phys-as.5037d60f0f.js","n":675},"cig-math":{"f":"s/cig-math.cae4b0ad57.js","n":990},"cam-cs-a":{"f":"s/cam-cs-a.ef16a9e906.js","n":361},"cam-chem-a":{"f":"s/cam-chem-a.cc29f6a172.js","n":540},"cig-phys":{"f":"s/cig-phys.dfcc55ef80.js","n":1125},"cam-cs-as":{"f":"s/cam-cs-as.da8c956df8.js","n":583},"edx-chem":{"f":"s/edx-chem.7a138d5d59.js","n":1305},"cam-phys-a":{"f":"s/cam-phys-a.728abbce01.js","n":720},"edx-phys":{"f":"s/edx-phys.f05d30990a.js","n":1261},"edx-cs":{"f":"s/edx-cs.a35c8a1ce9.js","n":1306},"cig-chem":{"f":"s/cig-chem.9e4ebfe992.js","n":990},"edx-bio":{"f":"s/edx-bio.e401406b2a.js","n":991},"cam-bio-a":{"f":"s/cam-bio-a.aec9549bd3.js","n":360},"cig-bio":{"f":"s/cig-bio.4592f59c2f.js","n":900},"cig-cs":{"f":"s/cig-cs.f03da403b3.js","n":450},"cam-bio":{"f":"s/cam-bio.d410d0290e.js","n":495},"cam-math-as":{"f":"s/cam-math-as.04b35caa19.js","n":315},"cam-math-a":{"f":"s/cam-math-a.02d5ef3a1e.js","n":405},"cam-chem-as":{"f":"s/cam-chem-as.e0b3d5908e.js","n":810}}</script>
 <script>
 {
 const LEVELS=[['igcse','IGCSE · Pearson Edexcel'],['cigcse','IGCSE · Cambridge'],['as','AS Level · Cambridge'],['al','A Level · Cambridge']];
@@ -920,7 +920,13 @@ function gAid(q){if(!q.gen)return q.id;const d=dayKey(),n=bugun.d===d?bugun.ids.
 const ICON={bio:'<path d="M12 21c-5-3-8-7-8-12a8 8 0 0 1 16 0c0 5-3 9-8 12z"/><path d="M12 21V9M12 13l-3-3M12 16l3-3"/>',chem:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/>',phys:'<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="3.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(120 12 12)"/>',cs:'<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',math:'<path d="M17 5H7l5 7-5 7h10"/>'};
 const COL={bio:'#1f8a5b',chem:'#d4572a',phys:'#2563c9',cs:'#6a4fd0',math:'#b07a0c'};
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
-const cstat=c=>{const qs=BANK.concat(custom).filter(q=>q.c===c);return{n:qs.length,k:qs.filter(q=>prog[q.id]&&prog[q.id].b>=3).length,s:qs.filter(q=>prog[q.id]&&prog[q.id].s).length,x:qs.filter(q=>prog[q.id]&&prog[q.id].s&&prog[q.id].b===0).length}};
+const cstK=c=>'cst_'+(me&&me.uid||'')+'_'+c;
+const cstat=c=>{
+  if(!cReady(c)){let z=null;try{z=JSON.parse(localStorage.getItem(cstK(c)))}catch(e){}return z&&typeof z.n==='number'?z:{n:(SVM[c]||{}).n||0,k:0,s:0,x:0}}
+  const qs=BANK.concat(custom).filter(q=>q.c===c),r={n:qs.length,k:qs.filter(q=>prog[q.id]&&prog[q.id].b>=3).length,s:qs.filter(q=>prog[q.id]&&prog[q.id].s).length,x:qs.filter(q=>prog[q.id]&&prog[q.id].s&&prog[q.id].b===0).length};
+  if(me&&me.uid)try{localStorage.setItem(cstK(c),JSON.stringify(r))}catch(e){}
+  return r;
+};
 function stats(){
   const st=cstat(course()),p=st.n?Math.round(st.k/st.n*100):0,C=2*Math.PI*44;
   $('ring').innerHTML=`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="50" cy="50" r="44" fill="none" stroke="var(--acc)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p/100)}"/></svg><div><b>${p}%</b><span>o'zlashtirildi</span></div>`;
@@ -991,7 +997,12 @@ function answerW(txt){
   $('fbx').innerHTML=`<div class="fb ${ok?'':'no'}"><b>${ok?"To'g'ri!"+(pts?' +'+pts+' ball':''):"Noto'g'ri."}</b>${ok?'':`Siz yozdingiz: <i class="nt">${esc(txt)}</i>. `}To'g'ri javob: <b class="nt" style="display:inline;color:inherit">${esc(cur.o[0])}</b>${cur.o.length>1?` (yoki: <span class="nt">${cur.o.slice(1).map(esc).join(', ')}</span>)`:''}.<br>${exE(cur)?'<span class="nt xpl">'+esc(exE(cur))+'</span>':''}${ok?'':`<div style="margin-top:10px"><button class="btn g" id="fix" type="button">Javobim aslida to'g'ri edi</button></div>`}</div>`;
   stats();$('nx').focus();
 }
-function refresh(){topic=0;chips();stats();mine();save();next()}
+function refresh(){
+  topic=0;const c=course();
+  if(!cReady(c)){chips();$('qb').innerHTML='<div class="empty">Savollar yuklanmoqda…</div>';
+    loadC(c).then(()=>{if(course()===c)refresh()},()=>{if(course()===c)$('qb').innerHTML="<div class=\"empty\">Savollarni yuklab bo'lmadi. Internetni tekshirib, fanni qayta tanlang.</div>"});return}
+  chips();stats();mine();save();next();
+}
 /* ---------- imtihon rejimi (taymer bilan) ---------- */
 const mmss=x=>{x=Math.max(0,Math.ceil(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
 const exRun=()=>!!(EX&&!EX.done);
@@ -1201,6 +1212,19 @@ $('modeBtn').addEventListener('click',()=>{dm=dm==='dark'?'light':'dark';try{loc
 applyMode();
 $('qb').innerHTML='<div class="empty">Savollar yuklanmoqda…</div>';
 const bankP=Promise.all(Object.keys(COURSES).map(c=>Promise.resolve(window.__DATA[c]||[]).then(rows=>rows.forEach(([id,t,q,o,a,e])=>BANK.push({id,c,t,q,o,a,e}))))).then(addGen);
+/* savollar fanlar bo'yicha alohida fayllarda (build.py): faqat kerakli fan yuklanadi */
+const SVM=window.__SVM||{},cP={};
+const unRot=s=>Array.from(String(s||'')).reverse().map(ch=>{const k=ch.charCodeAt(0);return k>=65&&k<=90?String.fromCharCode((k-52)%26+65):k>=97&&k<=122?String.fromCharCode((k-84)%26+97):k>=48&&k<=57?String.fromCharCode((k-43)%10+48):ch}).join('');
+window.__SV=(c,rows)=>{window.__DATA[c]=rows.map(([id,t,q,o,a,e])=>[id,t,q,o,a<0?a:(a-hs(id)%4+4)%4,unRot(e)])};
+const cReady=c=>!SVM[c]||!!window.__DATA[c];
+function loadC(c){
+  if(cReady(c))return Promise.resolve();
+  return cP[c]||(cP[c]=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=SVM[c].f;sc.async=true;
+    const bad=()=>{delete cP[c];sc.remove();no(new Error('Savollar yuklanmadi'))};
+    sc.onload=()=>window.__DATA[c]?ok():bad();sc.onerror=bad;document.head.appendChild(sc)}).then(()=>rebuildBank()));
+}
+const loadAll=()=>Promise.all(Object.keys(COURSES).map(loadC));
+loadC(course()).catch(()=>{});
 
 /* ---------- Firebase: kirish, bulutga saqlash, o'qituvchi paneli ---------- */
 const TEACHER='ustoz@talaba.testmashqi.app';
@@ -1493,7 +1517,7 @@ $('qList').addEventListener('click',async e=>{
 async function startTeacher(){
   $('uName').textContent=tName(me)||"O'qituvchi";$('uAv').textContent=(tName(me).replace(/^M[rs]+\.\s*/,'')[0]||'U').toUpperCase();$('uEm').textContent=tName(me)?mail(me).slice(0,-TDOM.length):mail(me);$('qed').hidden=!isAdmin(me);$('uBall').innerHTML='';document.body.className='t';
   $('tRank').appendChild($('rank'));
-  await bankP;if(isAdmin(me)){await loadOvr();qeInit();await migrateRank()}hwInit();lvInit();loadT();loadRank();
+  await bankP;await loadAll().catch(e=>{console.error(e);toast("Ba'zi savollar yuklanmadi. Sahifani yangilang.")});if(isAdmin(me)){await loadOvr();qeInit();await migrateRank()}hwInit();lvInit();loadT();loadRank();
 }
 function cloudSave(){if(!me||isT(me)||tmr)return;tmr=setTimeout(push,300000)}
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&tmr)push()});
@@ -1568,7 +1592,7 @@ async function startApp(u){
     nish=jp(d.nishon,{});sinW=typeof d.sinW==='string'?d.sinW:'';duw=jp(d.duw,[]);if(!Array.isArray(duw))duw=[];vaz=jp(d.vaz,{});if(Array.isArray(vaz))vaz={};hisTok=typeof d.hisobot==='string'&&/^[a-z0-9]{16,40}$/.test(d.hisobot)?d.hisobot:'';if(Array.isArray(nish))nish={};
     bugun=jp(d.bugun,{d:'',ids:[]});if(!Array.isArray(bugun.ids))bugun={d:'',ids:[]};
     const r=await db.collection('reyting').doc(u.uid).get();ball=normBall(r.exists?r.data():null);
-    await bankP;await loadOvr();
+    await bankP;await loadC(course()).catch(e=>console.error(e));await loadOvr();
     if(!sinf){const r=await pickSinf();sinf=r.s;maktab=r.m;exists=false}
     if(!exists||!d.sinf||!d.maktab)await push();
   }catch(err){
@@ -1658,10 +1682,12 @@ function drawHw(){
     const st=r&&!r.ch?`${pcT(Math.round(r.r/r.n*100))} <span>Topshirildi: ${r.r} / ${r.n}</span>`:r?`<span class="err">Boshlangan, lekin yakunlanmagan</span>`:exp?`<span class="err">Muddati o'tgan</span>`:`<button class="btn s" type="button" data-hw="${esc(v.id)}">Boshlash</button>`;
     return `<div class="hwi"><div><b class="nt">${esc(T.name)}</b><br><small>${v.t?`<span class="nt">${esc(T.topics[v.t]||'')}</span>`:'<span>Barcha mavzular</span>'} · <span>${v.n} ta savol</span> · <span>${v.min} daqiqa</span>${v.ustoz?` · <span class="nt">${esc(v.ustoz)}</span>`:''}</small><br><small><span>Muddat:</span> <span>${esc(LBL.kun(v.muddat))}</span></small></div><div class="hws">${st}</div></div>`}).join('');
 }
-function hwStart(id){
+async function hwStart(id){
   const v=VZ.find(x=>x.id===id);if(!v||vaz[id])return;
   if(!exLeave())return;
   if(!confirm(`Vazifa faqat bir marta topshiriladi. Vaqt: ${v.min} daqiqa. Boshlaysizmi?`))return;
+  try{await loadC(v.c)}catch(e){toast("Savollarni yuklab bo'lmadi. Internetni tekshiring.");return}
+  if(vaz[id])return;
   let qs;
   if(Array.isArray(v.ids)&&v.ids.length){const M=new Map(BANK.map(q=>[q.id,q]));qs=v.ids.map(i=>M.get(i)).filter(Boolean)}
   else qs=shuf(hwPool(v)).slice(0,v.n);
@@ -1905,6 +1931,7 @@ $('duGo').addEventListener('click',async()=>{
 async function duStart(id){
   const d=DU.find(x=>x.id===id);if(!d)return;const s=duSide(d);if(d['r'+s]!=null)return;
   if(!exLeave())return;
+  try{await loadC(d.c)}catch(e){toast("Savollarni yuklab bo'lmadi. Internetni tekshiring.");return}
   const M=new Map(BANK.map(q=>[q.id,q])),qs=(d.ids||[]).map(i=>M.get(i)).filter(Boolean);
   if(!qs.length){toast("Bellashuv savollari topilmadi.");return}
   try{await db.collection('bellashuv').doc(id).update({['r'+s]:0,['t'+s]:999})}catch(e){toast(esc(errMsg(e)));return}
@@ -2134,6 +2161,7 @@ Object.assign(EN_EX,{"Bu hafta hali hech bir sinf ball to'plamadi.":"No class ha
 Object.assign(EN_EX,{"Bellashuv":"Duel","Prezident maktabi, Namangan": "Presidential School, Namangan", "Xato topsangiz, o'qituvchingizga ayting.": "Found a mistake? Tell your teacher."});
 Object.assign(EN_EX,{"Telefon yoki kompyuterga o'rnatish": "Install on phone or computer", "Ilovani o'rnatish": "Install the app", "'ni telefon yoki kompyuterga ilova sifatida o'rnating: bosh ekrandan bir bosishda ochiladi va tezroq ishlaydi.": " — install it on your phone or computer as an app: it opens with one tap from the home screen and runs faster.", "Steamly · Fanlar bo'yicha test mashqi": "Steamly · Subject practice tests", "Steamly: haftalik hisobot": "Steamly: weekly report", "Telefonga": "On a phone", "Kompyuterga": "On a computer", "Shu qurilma": "This device", "Android (Chrome):": "Android (Chrome):", "brauzer menyusini (⋮) oching → «Bosh ekranga qo'shish» yoki «Ilovani o'rnatish».": "open the browser menu (⋮) → «Add to Home screen» or «Install app».", "iPhone (Safari):": "iPhone (Safari):", "«Ulashish» tugmasini (□↑) bosing → «Bosh ekranga qo'shish».": "tap «Share» (□↑) → «Add to Home Screen».", "Hozir o'rnatish": "Install now", "Telefoningizda shu manzilni oching:": "Open this address on your phone:", "Nusxalash": "Copy", "Nusxalandi ✓": "Copied ✓", "Chrome yoki Edge:": "Chrome or Edge:", "manzil satrining o'ng tomonidagi o'rnatish belgisini (⊕) bosing yoki menyudan (⋮ yoki …) «Ilovani o'rnatish»ni tanlang.": "click the install icon (⊕) at the right of the address bar, or choose «Install app» from the menu (⋮ or …).", "Mac (Safari):": "Mac (Safari):", "«Fayl» → «Dock'ga qo'shish».": "«File» → «Add to Dock».", "Firefox saytni ilova qilib o'rnata olmaydi: saytni Chrome yoki Edge'da oching.": "Firefox cannot install sites as apps: open the site in Chrome or Edge.", "Kompyuterda shu manzilni Chrome yoki Edge'da oching:": "Open this address on a computer in Chrome or Edge:"});
 Object.assign(EN_EX,{"Sayt yaratuvchisi":"Created by"});
+Object.assign(EN_EX,{"Savollarni yuklab bo'lmadi. Internetni tekshirib, fanni qayta tanlang.":"Could not load the questions. Check your internet and choose the subject again.","Savollarni yuklab bo'lmadi. Internetni tekshiring.":"Could not load the questions. Check your internet.","Ba'zi savollar yuklanmadi. Sahifani yangilang.":"Some questions did not load. Refresh the page."});
 const MON=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'],MEN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const monRx=new RegExp('(\\d+)[- ]('+MON.join('|')+')\\b|\\b('+MON.join('|')+')( \\d{4})','gi');
 function toEn(s){
