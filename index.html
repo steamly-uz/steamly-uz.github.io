@@ -455,9 +455,9 @@ body.out .wrap{margin-top:-58px}
       <div class="err" id="aErr" role="alert"></div><div class="msg" id="aOk"></div>
     </form>
     <div id="pBox">
-      <h2>Sinfingizni tanlang</h2>
-      <p class="note">Natijalar va reyting sinflar bo'yicha ham ko'rsatiladi. Buni bir marta tanlaysiz.</p>
-      <div class="mkRow" hidden><label for="pMk">Maktab</label><select id="pMk"></select></div><label for="pSinf">Sinf</label><select id="pSinf"></select>
+      <h2>Maktabingiz va sinfingizni tanlang</h2>
+      <p class="note">Avval viloyatingizni, keyin Prezident maktabingiz va sinfingizni tanlang. Natijalar va reyting maktab va sinflar bo'yicha ham ko'rsatiladi. Buni bir marta tanlaysiz.</p>
+      <div class="mkRow" hidden><label for="pVil">Viloyat</label><select id="pVil"></select><label for="pMk">Maktab</label><select id="pMk"></select></div><label for="pSinf">Sinf</label><select id="pSinf"></select>
       <div class="row" style="justify-content:flex-start"><button class="btn" id="pGo" type="button">Davom etish</button></div>
       <div class="err" id="pErr" role="alert"></div>
     </div>
@@ -653,7 +653,7 @@ body.out .wrap{margin-top:-58px}
 </main>
 <footer class="foot" id="foot">
   <div class="fcr"><b class="nt">Abdullo Abdullayev, NamPS student</b></div>
-  <div><span class="nt">Steamly</span> · <span>Namangan</span> · <span>Xato topsangiz, o'qituvchingizga ayting.</span></div>
+  <div><span class="nt">Steamly</span> · <span>O'zbekiston Prezident maktablari</span> · <span>Xato topsangiz, o'qituvchingizga ayting.</span></div>
 </footer>
 <dialog id="bk" aria-labelledby="bkT">
   <div class="bkh">
@@ -1242,7 +1242,11 @@ let vaz={},VZ=[],hisTok='',mkD=0,TU=[],THW=[],MKC=null,sinD=0,sinW='',SINC=null,
 let me=null,ism='',newName='',tmr=null,amode='in',TR=[],sinf='',newSinf='',maktab='pm',newMk='';
 const SINF=["8.01. Ahmad Al-Farg'oniy","8.02. Ahmad Al-Farg'oniy",'9.01. Abu Rayhon Beruniy','9.02. Abu Rayhon Beruniy','10.01. Abu Nasr Farobiy','10.02. Abu Nasr Farobiy','11.01. Alisher Navoiy','11.02. Alisher Navoiy'];
 /* Maktablar: yangi maktab qo'shish uchun shu ro'yxatga {id,nom,sinflar} qo'shiladi (id: faqat lotin harf/raqam) */
-const MAKTAB=[{id:'pm',nom:"Prezident maktabi (Namangan)",sinflar:SINF}];
+/* O'zbekistondagi 14 ta Prezident maktabi (har viloyatda bittadan). Namangan sinflari nomli,
+   qolganlari uchun umumiy ro'yxat: maktab haqiqiy sinf nomlarini bersa, shu yerda almashtiriladi */
+const SINF_UM=[];for(let g=5;g<=11;g++)for(let k=1;k<=3;k++)SINF_UM.push(g+'.0'+k);
+const VIL=[["qr", "Qoraqalpog'iston Respublikasi", "Qoraqalpog'iston", "Republic of Karakalpakstan", "Karakalpakstan"], ["an", "Andijon viloyati", "Andijon", "Andijan region", "Andijan"], ["bx", "Buxoro viloyati", "Buxoro", "Bukhara region", "Bukhara"], ["jz", "Jizzax viloyati", "Jizzax", "Jizzakh region", "Jizzakh"], ["qa", "Qashqadaryo viloyati", "Qashqadaryo", "Kashkadarya region", "Kashkadarya"], ["nv", "Navoiy viloyati", "Navoiy", "Navoi region", "Navoi"], ["pm", "Namangan viloyati", "Namangan", "Namangan region", "Namangan"], ["sm", "Samarqand viloyati", "Samarqand", "Samarkand region", "Samarkand"], ["sx", "Surxondaryo viloyati", "Surxondaryo", "Surkhandarya region", "Surkhandarya"], ["sr", "Sirdaryo viloyati", "Sirdaryo", "Syrdarya region", "Syrdarya"], ["tv", "Toshkent viloyati", "Toshkent viloyati", "Tashkent region", "Tashkent region"], ["fr", "Farg'ona viloyati", "Farg'ona", "Fergana region", "Fergana"], ["xr", "Xorazm viloyati", "Xorazm", "Khorezm region", "Khorezm"], ["ts", "Toshkent shahri", "Toshkent shahri", "Tashkent city", "Tashkent city"]];
+const MAKTAB=VIL.map(([id,v,q])=>({id,vil:v,nom:'Prezident maktabi ('+q+')',sinflar:id==='pm'?SINF:SINF_UM}));
 const MK=Object.fromEntries(MAKTAB.map(m=>[m.id,m]));
 const multi=()=>MAKTAB.length>1;
 const mkOf=id=>MK[id]||MK.pm;
@@ -1616,9 +1620,16 @@ async function startApp(u){
 }
 function pickSinf(){
   return new Promise(res=>{
-    $('pMk').innerHTML=mkOpts();$('pMk').value=maktab;$('pSinf').innerHTML=sinfOpts('Sinfni tanlang',$('pMk').value);$('pErr').textContent='';document.body.className='out pick';
+    const vils=[...new Set(MAKTAB.map(m=>m.vil))];
+    const fillMk=()=>{const v=$('pVil').value,L=MAKTAB.filter(m=>m.vil===v);
+      $('pMk').innerHTML=v?L.map(m=>`<option value="${esc(m.id)}">${esc(m.nom)}</option>`).join(''):'<option value="">Avval viloyatni tanlang</option>';$('pMk').disabled=!v;
+      $('pSinf').innerHTML=v?sinfOpts('Sinfni tanlang',$('pMk').value):'<option value="">Sinfni tanlang</option>';$('pSinf').disabled=!v};
+    $('pVil').innerHTML='<option value="">Viloyatni tanlang</option>'+vils.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
+    $('pVil').value='';fillMk();$('pErr').textContent='';document.body.className='out pick';
+    $('pVil').onchange=fillMk;
     $('pMk').onchange=()=>{$('pSinf').innerHTML=sinfOpts('Sinfni tanlang',$('pMk').value)};
-    $('pGo').onclick=()=>{const v=$('pSinf').value;if(!v){$('pErr').textContent='Sinfingizni tanlang.';return}document.body.className='out wait';res({s:v,m:$('pMk').value||'pm'})};
+    $('pGo').onclick=()=>{if(!$('pVil').value||!$('pMk').value){$('pErr').textContent='Viloyatingiz va maktabingizni tanlang.';return}
+      const v=$('pSinf').value;if(!v){$('pErr').textContent='Sinfingizni tanlang.';return}document.body.className='out wait';res({s:v,m:$('pMk').value})};
   });
 }
 document.querySelectorAll('.mkRow').forEach(r=>r.hidden=!multi());
@@ -1758,7 +1769,8 @@ async function loadMk(force){
 }
 function drawMk(){
   if(!multi()||!MKC){$('mkR').innerHTML='';return}
-  const p=rper==='oy'?'oy':'hafta',k=curKey(p),L=MAKTAB.map(m=>({m,b:((MKC[m.id]||{})[p]||{})[k]||0})).sort((a,b)=>b.b-a.b);
+  const p=rper==='oy'?'oy':'hafta',k=curKey(p),L=MAKTAB.map(m=>({m,b:((MKC[m.id]||{})[p]||{})[k]||0})).filter(x=>x.b>0||(me&&!isT(me)&&x.m.id===maktab)).sort((a,b)=>b.b-a.b);
+  if(!L.length){$('mkR').innerHTML='';return}
   $('mkR').innerHTML=`<div class="hist"><h3><span>Maktablar reytingi</span> · <span>${p==='oy'?'Shu oy':'Shu hafta'}</span></h3>${L.map((x,i)=>`<div class="hrow"><span>${i+1}. <b>${esc(x.m.nom)}</b></span><div><b>${x.b}</b> ball</div></div>`).join('')}</div>`;
 }
 
@@ -2173,6 +2185,7 @@ const DQ=[["Tasavvur bilimdan muhimroq.", "Imagination is more important than kn
 Object.assign(EN_EX,{"💡 Kun iqtibosi":"💡 Quote of the day"});DQ.forEach(([u,e,a,ae])=>{EN_EX[u]=e;if(ae!==a)EN_EX[a]=ae});
 let dqN=-1;function dqShow(){const n=Math.floor((Date.now()+5*36e5)/864e5);if(n===dqN)return;dqN=n;const q=DQ[(n*7)%DQ.length];$('dqT').textContent=q[0];$('dqA').textContent=q[2];$('dq').hidden=false}
 dqShow();document.addEventListener('visibilitychange',()=>{if(!document.hidden)dqShow()});
+Object.assign(EN_EX,{"Viloyat": "Region", "Viloyatni tanlang": "Choose your region", "Avval viloyatni tanlang": "Choose your region first", "Maktab": "School", "Maktabingiz va sinfingizni tanlang": "Choose your school and class", "Avval viloyatingizni, keyin Prezident maktabingiz va sinfingizni tanlang. Natijalar va reyting maktab va sinflar bo'yicha ham ko'rsatiladi. Buni bir marta tanlaysiz.": "First choose your region, then your Presidential School and class. Results and rankings are also shown by school and class. You choose this only once.", "Viloyatingiz va maktabingizni tanlang.": "Choose your region and school.", "O'zbekiston Prezident maktablari": "Presidential Schools of Uzbekistan", "Qoraqalpog'iston Respublikasi": "Republic of Karakalpakstan", "Prezident maktabi (Qoraqalpog'iston)": "Presidential School (Karakalpakstan)", "Andijon viloyati": "Andijan region", "Prezident maktabi (Andijon)": "Presidential School (Andijan)", "Buxoro viloyati": "Bukhara region", "Prezident maktabi (Buxoro)": "Presidential School (Bukhara)", "Jizzax viloyati": "Jizzakh region", "Prezident maktabi (Jizzax)": "Presidential School (Jizzakh)", "Qashqadaryo viloyati": "Kashkadarya region", "Prezident maktabi (Qashqadaryo)": "Presidential School (Kashkadarya)", "Navoiy viloyati": "Navoi region", "Prezident maktabi (Navoiy)": "Presidential School (Navoi)", "Namangan viloyati": "Namangan region", "Prezident maktabi (Namangan)": "Presidential School (Namangan)", "Samarqand viloyati": "Samarkand region", "Prezident maktabi (Samarqand)": "Presidential School (Samarkand)", "Surxondaryo viloyati": "Surkhandarya region", "Prezident maktabi (Surxondaryo)": "Presidential School (Surkhandarya)", "Sirdaryo viloyati": "Syrdarya region", "Prezident maktabi (Sirdaryo)": "Presidential School (Syrdarya)", "Toshkent viloyati": "Tashkent region", "Prezident maktabi (Toshkent viloyati)": "Presidential School (Tashkent region)", "Farg'ona viloyati": "Fergana region", "Prezident maktabi (Farg'ona)": "Presidential School (Fergana)", "Xorazm viloyati": "Khorezm region", "Prezident maktabi (Xorazm)": "Presidential School (Khorezm)", "Toshkent shahri": "Tashkent city", "Prezident maktabi (Toshkent shahri)": "Presidential School (Tashkent city)"});
 const MON=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'],MEN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const monRx=new RegExp('(\\d+)[- ]('+MON.join('|')+')\\b|\\b('+MON.join('|')+')( \\d{4})','gi');
 function toEn(s){
