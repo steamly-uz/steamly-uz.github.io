@@ -1467,8 +1467,7 @@ const SINF=["8.01. Ahmad Al-Farg'oniy","8.02. Ahmad Al-Farg'oniy",'9.01. Abu Ray
 /* Maktablar: yangi maktab qo'shish uchun shu ro'yxatga {id,nom,sinflar} qo'shiladi (id: faqat lotin harf/raqam) */
 /* O'zbekistondagi 14 ta Prezident maktabi (Toshkent viloyatida ikkita: Toshkent va Nurafshon), sinflar hammasida bir xil */
 const VIL=[["qr", "Qoraqalpog'iston Respublikasi", "Nukus", "Republic of Karakalpakstan", "Nukus"], ["an", "Andijon viloyati", "Andijon", "Andijan region", "Andijan"], ["bx", "Buxoro viloyati", "Buxoro", "Bukhara region", "Bukhara"], ["jz", "Jizzax viloyati", "Jizzax", "Jizzakh region", "Jizzakh"], ["qa", "Qashqadaryo viloyati", "Qarshi", "Kashkadarya region", "Karshi"], ["nv", "Navoiy viloyati", "Navoiy", "Navoi region", "Navoi"], ["pm", "Namangan viloyati", "Namangan", "Namangan region", "Namangan"], ["sm", "Samarqand viloyati", "Samarqand", "Samarkand region", "Samarkand"], ["sx", "Surxondaryo viloyati", "Termiz", "Surkhandarya region", "Termez"], ["sr", "Sirdaryo viloyati", "Guliston", "Syrdarya region", "Gulistan"], ["ts", "Toshkent viloyati", "Toshkent", "Tashkent region", "Tashkent"], ["tv", "Toshkent viloyati", "Nurafshon", "Tashkent region", "Nurafshon"], ["fr", "Farg'ona viloyati", "Farg'ona", "Fergana region", "Fergana"], ["xr", "Xorazm viloyati", "Xiva", "Khorezm region", "Khiva"]];
-const SINF_AN=[[8,"Ahmad Al-Farg'oniy"],[9,'Abu Rayhon Beruniy'],[10,'Abu Nasr Farobiy'],[11,'Alisher Navoiy']].flatMap(([g,n])=>['BLUE','GREEN'].map(c=>g+' '+c+'. '+n));
-const MAKTAB=VIL.map(([id,v,q])=>({id,vil:v,nom:q+' shahridagi Prezident maktabi',sinflar:id==='an'?SINF_AN:SINF}));
+const MAKTAB=VIL.map(([id,v,q])=>({id,vil:v,nom:q+' shahridagi Prezident maktabi',sinflar:SINF}));
 const MK=Object.fromEntries(MAKTAB.map(m=>[m.id,m]));
 const multi=()=>MAKTAB.length>1;
 const mkOf=id=>MK[id]||MK.pm;
