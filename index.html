@@ -1478,7 +1478,7 @@ const csc=(m,s)=>!s?'':(m||'pm')==='pm'?scode(s):m+'_'+String(sk(s)).toLowerCase
 const sk=s=>String(s||'').split(' ')[0].replace(/\.$/,'');
 const TDOM='@ustoz.steam.test';
 const M_='Matematika',F_='Fizika',K_='Kimyo',B_='Biologiya',I_='Informatika (CS)';
-const TINFO={'mr.muhammadyusuf':[M_],'mr.oktay':[M_],'ms.endra':[M_],'mr.musoxon':[M_],'mr.nozim':[M_],'mr.jonathan':[M_],'ms.zamira':[M_],'mr.nodirbek':[M_],'mr.xumoyun':[I_],'mr.uche':[I_],'mr.saidjalol':[I_],'mr.rustamjon':[F_],'mr.kakai':[F_],'mr.umidjon':[F_],'ms.hazel':[F_],'mr.saydullo':[F_,K_,B_],'mr.abduxakim':[K_],'mr.sobidxon':[B_],'mr.wasif':[B_]};
+const TINFO={'mr.muhammadyusuf':[M_],'mr.oktay':[M_],'ms.endra':[M_],'mr.musoxon':[M_],'mr.nozim':[M_],'mr.jonathan':[M_],'ms.zamira':[M_],'mr.nodirbek':[I_],'mr.xumoyun':[I_],'mr.uche':[I_],'mr.saidjalol':[I_],'mr.rustamjon':[F_],'mr.kakai':[F_],'mr.umidjon':[F_],'ms.hazel':[F_],'mr.saydullo':[F_,K_,B_],'mr.abduxakim':[K_],'mr.sobidxon':[B_],'mr.wasif':[B_]};
 const tFans=u=>{if(!u||isAdmin(u))return null;const k=mail(u).toLowerCase().replace(TDOM,'');return TINFO[k]||null};
 const tMkOf=u=>u&&!isAdmin(u)?'pm':null;
 const TEACHERS={'mr.muhammadyusuf':'Mr. Muhammadyusuf','mr.oktay':'Mr. Oktay','ms.endra':'Ms. Endra','mr.musoxon':'Mr. Musoxon','mr.nozim':'Mr. Nozim','mr.jonathan':'Mr. Jonathan','ms.zamira':'Ms. Zamira','mr.nodirbek':'Mr. Nodirbek','mr.xumoyun':'Mr. Xumoyun','mr.uche':'Mr. Uche','mr.saidjalol':'Mr. Saidjalol','mr.rustamjon':'Mr. Rustamjon','mr.kakai':'Mr. Kakai','mr.umidjon':'Mr. Umidjon','ms.hazel':'Ms. Hazel','mr.saydullo':'Mr. Saydullo','mr.abduxakim':'Mr. Abduxakim','mr.sobidxon':'Mr. Sobidxon','mr.wasif':'Mr. Wasif'};
