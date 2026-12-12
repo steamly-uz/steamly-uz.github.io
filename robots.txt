@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+# kitoblar (PDF) va savollar fayllari qidiruvga chiqmasin
+Disallow: /kitob/
+Disallow: /s/
+# ota-ona hisobotlari shaxsiy
+Disallow: /*?hisobot=
+
+Sitemap: https://steamly-uz.github.io/sitemap.xml
