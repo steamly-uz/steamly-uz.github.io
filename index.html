@@ -118,6 +118,10 @@ body.wait #authForm,body:not(.wait) #aWait,body.wait #vBox,body:not(.verify) #vB
 .ubar b{color:var(--ink)}.ubar .btn{min-height:36px;padding:0 14px;font-size:14px}
 .tbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
 .tbar select,.tbar input{width:auto;flex:1 1 200px}
+.tbar.tsel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.tbar.tsel select{width:100%;min-width:0}
+.tbar.tact{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;margin-top:10px}.tbar.tact input{width:100%;min-width:0}
+@media (max-width:760px){.tbar.tsel{grid-template-columns:1fr 1fr}.tbar.tact{grid-template-columns:repeat(3,minmax(0,1fr))}.tbar.tact input{grid-column:1/-1}.tbar.tact .btn{padding-left:8px;padding-right:8px}}
+@media (max-width:420px){.tbar.tsel{grid-template-columns:1fr}}
 .tsum{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:12px}.tsum b{color:var(--ink);font-size:16px}
 .tw{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;margin-top:14px}
 .tw table{width:100%;border-collapse:collapse;font-size:14.5px}
@@ -571,7 +575,8 @@ body.out .wrap{margin-top:-58px}
     <h2>O'quvchilar natijalari</h2>
     <p class="ponly" id="tPrT"></p>
     <p class="note">«To'g'ri javoblar»: barcha urinishlarda to'g'ri javob berilgan ulush. «O'zlashtirildi»: kursdagi savollarning qanchasini o'quvchi ketma-ket kamida 3 marta to'g'ri topgan.</p>
-    <div class="tbar"><select id="tSinf" aria-label="Sinf"></select><select id="tFan" aria-label="Fan"></select><input id="tQ" type="search" placeholder="Ism yoki email bo'yicha qidirish" aria-label="Qidirish"><button class="btn g" id="tRe" type="button">Yangilash</button><button class="btn g" id="tCsv" type="button">CSV yuklab olish</button><button class="btn g" id="tPr" type="button">🖨 Chop etish</button></div>
+    <div class="tbar tsel"><select id="tVil" aria-label="Viloyat"></select><select id="tMk" aria-label="Maktab"></select><select id="tSinf" aria-label="Sinf"></select><select id="tFan" aria-label="Fan"></select></div>
+    <div class="tbar tact"><input id="tQ" type="search" placeholder="Ism yoki email bo'yicha qidirish" aria-label="Qidirish"><button class="btn g" id="tRe" type="button">Yangilash</button><button class="btn g" id="tCsv" type="button">CSV yuklab olish</button><button class="btn g" id="tPr" type="button">🖨 Chop etish</button></div>
     <div class="tsum" id="tSum"></div><div class="err" id="tMsg"></div>
   </section>
   <div class="tw"><table><thead><tr><th>O'quvchi</th><th>Fan</th><th>Ishlangan savollar</th><th>To'g'ri javoblar</th><th>O'zlashtirildi</th><th>Oxirgi faollik</th></tr></thead><tbody id="tBody"></tbody></table></div>
@@ -1632,8 +1637,17 @@ function pickSinf(){
 }
 document.querySelectorAll('.mkRow').forEach(r=>r.hidden=!multi());
 /* o'qituvchi filtri: qiymat "maktab|sinf", "maktab|*" yoki "*" */
-$('tSinf').innerHTML=multi()?'<option value="">Sinfni tanlang</option>'+MAKTAB.map(m=>`<optgroup label="${esc(m.nom)}"><option value="${esc(m.id)}|*">Butun maktab</option>${m.sinflar.map(s=>`<option value="${esc(m.id+'|'+s)}">${esc(s)}</option>`).join('')}</optgroup>`).join('')+'<option value="*">Barcha maktablar (ko\'p o\'qish sarflaydi)</option>'
-  :'<option value="">Sinfni tanlang</option>'+SINF.map(s=>`<option value="${esc('pm|'+s)}">${esc(s)}</option>`).join('')+'<option value="*">Barcha sinflar (ko\'p o\'qish sarflaydi)</option>';
+/* o'qituvchi: avval viloyat, keyin maktab, keyin sinf. tSinf qiymati avvalgidek "maktab|sinf" */
+function tFillSinf(){const m=$('tMk').value,v=$('tVil').value;
+  $('tSinf').innerHTML=v==='*'?'<option value="*">Barcha maktablar</option>':m?'<option value="">Sinfni tanlang</option><option value="'+esc(m)+'|*">Butun maktab</option>'+mkOf(m).sinflar.map(s=>`<option value="${esc(m+'|'+s)}">${esc(s)}</option>`).join(''):'<option value="">Sinfni tanlang</option>';
+  $('tSinf').disabled=!m&&v!=='*'}
+function tFillMk(){const v=$('tVil').value,L=MAKTAB.filter(m=>m.vil===v);
+  $('tMk').innerHTML=v==='*'?'<option value="">Barcha maktablar</option>':v?L.map(m=>`<option value="${esc(m.id)}">${esc(m.nom)}</option>`).join(''):'<option value="">Avval viloyatni tanlang</option>';
+  $('tMk').disabled=!v||v==='*';tFillSinf()}
+$('tVil').innerHTML='<option value="">Viloyatni tanlang</option>'+[...new Set(MAKTAB.map(m=>m.vil))].map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')+'<option value="*">Barcha maktablar (ko\'p o\'qish sarflaydi)</option>';
+$('tVil').value=mkOf('pm').vil;tFillMk();
+$('tVil').addEventListener('change',()=>{tFillMk();loadT()});
+$('tMk').addEventListener('change',()=>{tFillSinf();loadT()});
 const tSel=()=>{const v=$('tSinf').value;if(!v||v==='*')return{all:v==='*'};const i=v.indexOf('|');return{m:v.slice(0,i),s:v.slice(i+1)==='*'?'':v.slice(i+1)}};
 
 $('tFan').innerHTML='<option value="">Barcha fanlar</option>'+SUBJ.map(([k,v])=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
@@ -1885,7 +1899,7 @@ $('certX').addEventListener('click',()=>$('certD').close());
 $('certP').addEventListener('click',()=>{document.body.classList.add('pcert');window.print();setTimeout(()=>document.body.classList.remove('pcert'),500)});
 
 /* ---------- chop etish (o'qituvchi) ---------- */
-$('tPr').addEventListener('click',()=>{const o=s=>{const x=$(s);return x&&x.selectedOptions[0]?x.selectedOptions[0].text:''};const d=tz();$('tPrT').textContent=[o('tSinf'),o('tFan'),pad(d.getUTCDate())+'.'+pad(d.getUTCMonth()+1)+'.'+d.getUTCFullYear()].filter(Boolean).join(' · ');window.print()});
+$('tPr').addEventListener('click',()=>{const o=s=>{const x=$(s);return x&&x.selectedOptions[0]?x.selectedOptions[0].text:''};const d=tz();$('tPrT').textContent=[$('tMk').value?o('tMk'):'',o('tSinf'),o('tFan'),pad(d.getUTCDate())+'.'+pad(d.getUTCMonth()+1)+'.'+d.getUTCFullYear()].filter(Boolean).join(' · ');window.print()});
 
 /* ---------- sinflar musobaqasi ---------- */
 async function loadSin(force){
@@ -2184,6 +2198,7 @@ Object.assign(EN_EX,{"💡 Kun iqtibosi":"💡 Quote of the day"});DQ.forEach(([
 let dqN=-1;function dqShow(){const n=Math.floor((Date.now()+5*36e5)/864e5);if(n===dqN)return;dqN=n;const q=DQ[(n*7)%DQ.length];$('dqT').textContent=q[0];$('dqA').textContent=q[2];$('dq').hidden=false}
 dqShow();document.addEventListener('visibilitychange',()=>{if(!document.hidden)dqShow()});
 Object.assign(EN_EX,{"Viloyat": "Region", "Viloyatni tanlang": "Choose your region", "Avval viloyatni tanlang": "Choose your region first", "Maktab": "School", "Maktabingiz va sinfingizni tanlang": "Choose your school and class", "Avval viloyatingizni, keyin Prezident maktabingiz va sinfingizni tanlang. Natijalar va reyting maktab va sinflar bo'yicha ham ko'rsatiladi. Buni bir marta tanlaysiz.": "First choose your region, then your Presidential School and class. Results and rankings are also shown by school and class. You choose this only once.", "Viloyatingiz va maktabingizni tanlang.": "Choose your region and school.", "O'zbekiston Prezident maktablari": "Presidential Schools of Uzbekistan", "Qoraqalpog'iston Respublikasi": "Republic of Karakalpakstan", "Prezident maktabi (Qoraqalpog'iston)": "Presidential School (Karakalpakstan)", "Andijon viloyati": "Andijan region", "Prezident maktabi (Andijon)": "Presidential School (Andijan)", "Buxoro viloyati": "Bukhara region", "Prezident maktabi (Buxoro)": "Presidential School (Bukhara)", "Jizzax viloyati": "Jizzakh region", "Prezident maktabi (Jizzax)": "Presidential School (Jizzakh)", "Qashqadaryo viloyati": "Kashkadarya region", "Prezident maktabi (Qashqadaryo)": "Presidential School (Kashkadarya)", "Navoiy viloyati": "Navoi region", "Prezident maktabi (Navoiy)": "Presidential School (Navoi)", "Namangan viloyati": "Namangan region", "Prezident maktabi (Namangan)": "Presidential School (Namangan)", "Samarqand viloyati": "Samarkand region", "Prezident maktabi (Samarqand)": "Presidential School (Samarkand)", "Surxondaryo viloyati": "Surkhandarya region", "Prezident maktabi (Surxondaryo)": "Presidential School (Surkhandarya)", "Sirdaryo viloyati": "Syrdarya region", "Prezident maktabi (Sirdaryo)": "Presidential School (Syrdarya)", "Toshkent viloyati": "Tashkent region", "Prezident maktabi (Toshkent viloyati)": "Presidential School (Tashkent region)", "Farg'ona viloyati": "Fergana region", "Prezident maktabi (Farg'ona)": "Presidential School (Fergana)", "Xorazm viloyati": "Khorezm region", "Prezident maktabi (Xorazm)": "Presidential School (Khorezm)", "Toshkent shahri": "Tashkent city", "Prezident maktabi (Toshkent shahri)": "Presidential School (Tashkent city)"});
+Object.assign(EN_EX,{"Barcha maktablar":"All schools"});
 const MON=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'],MEN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const monRx=new RegExp('(\\d+)[- ]('+MON.join('|')+')\\b|\\b('+MON.join('|')+')( \\d{4})','gi');
 function toEn(s){
