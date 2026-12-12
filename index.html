@@ -773,7 +773,7 @@ body.out .wrap{margin-top:-58px}
   </section>
   <section class="acard wide" id="tFR" data-ttab="reyt">
     <h2>🏆 Fan reytingi</h2>
-    <p class="note" id="tFRn">Maktabingiz o'quvchilari sizning faningiz bo'yicha: to'g'ri javoblar soni bo'yicha saralangan (barcha kurslar va darajalar jamlangan).</p>
+    <p class="note" id="tFRn">Maktabingiz o'quvchilari tanlangan fan bo'yicha: to'g'ri javoblar soni bo'yicha saralangan (barcha kurslar va darajalar jamlangan).</p>
     <div class="tbar"><select id="tFRf" aria-label="Fan"></select><select id="tFRs" aria-label="Sinf"></select><button class="btn g" id="tFRr" type="button">Yangilash</button></div>
     <div id="tFRb"></div>
   </section>
@@ -1479,7 +1479,8 @@ const sk=s=>String(s||'').split(' ')[0].replace(/\.$/,'');
 const TDOM='@ustoz.steam.test';
 const M_='Matematika',F_='Fizika',K_='Kimyo',B_='Biologiya',I_='Informatika (CS)';
 const TINFO={'mr.muhammadyusuf':[M_],'mr.oktay':[M_],'ms.endra':[M_],'mr.musoxon':[M_],'mr.nozim':[M_],'mr.jonathan':[M_],'ms.zamira':[M_],'mr.nodirbek':[I_],'mr.xumoyun':[I_],'mr.uche':[I_],'mr.saidjalol':[I_],'mr.rustamjon':[F_],'mr.kakai':[F_],'mr.umidjon':[F_],'ms.hazel':[F_],'mr.saydullo':[F_,K_,B_],'mr.abduxakim':[K_],'mr.sobidxon':[B_],'mr.wasif':[B_]};
-const tFans=u=>{if(!u||isAdmin(u))return null;const k=mail(u).toLowerCase().replace(TDOM,'');return TINFO[k]||null};
+const tMyFans=u=>{if(!u||isAdmin(u))return null;const k=mail(u).toLowerCase().replace(TDOM,'');return TINFO[k]||null};
+const tFans=u=>null;
 const tMkOf=u=>u&&!isAdmin(u)?'pm':null;
 const TEACHERS={'mr.muhammadyusuf':'Mr. Muhammadyusuf','mr.oktay':'Mr. Oktay','ms.endra':'Ms. Endra','mr.musoxon':'Mr. Musoxon','mr.nozim':'Mr. Nozim','mr.jonathan':'Mr. Jonathan','ms.zamira':'Ms. Zamira','mr.nodirbek':'Mr. Nodirbek','mr.xumoyun':'Mr. Xumoyun','mr.uche':'Mr. Uche','mr.saidjalol':'Mr. Saidjalol','mr.rustamjon':'Mr. Rustamjon','mr.kakai':'Mr. Kakai','mr.umidjon':'Mr. Umidjon','ms.hazel':'Ms. Hazel','mr.saydullo':'Mr. Saydullo','mr.abduxakim':'Mr. Abduxakim','mr.sobidxon':'Mr. Sobidxon','mr.wasif':'Mr. Wasif'};
 const mail=u=>((u&&u.email)||'').toLowerCase();
@@ -1762,7 +1763,7 @@ async function startTeacher(){
 }
 let FR=null,frSeq=0;
 function frInit(){const F=tFans(me)||SUBJ.map(([k,v])=>v),M=tMkOf(me)||'pm',m=mkOf(M);
-  $('tFRf').innerHTML=F.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');$('tFRf').disabled=F.length<2;
+  $('tFRf').innerHTML=F.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');{const my=tMyFans(me);if(my)$('tFRf').value=my[0]}$('tFRf').disabled=F.length<2;
   $('tFRs').innerHTML=`<option value="">Butun maktab</option>`+(m.sinflar||[]).map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
   $('tFRn').hidden=false;FR=null}
 async function frLoad(force){if(FR&&!force)return frDraw();const my=++frSeq,M=tMkOf(me)||'pm';$('tFRb').innerHTML='<p class="empty" style="padding:20px">Yuklanmoqda…</p>';
@@ -2551,7 +2552,7 @@ Object.assign(EN_EX,{"📝 Mening testlarim":"📝 My tests","O'zingiz savol yoz
 Object.assign(EN_EX,{"🔘 A–D test":"🔘 Multiple choice","✍️ Yozma javob":"✍️ Written answer","To'g'ri javob(lar): har bir qabul qilinadigan variant alohida qatorda":"Correct answer(s): one accepted answer per line","Katta-kichik harf, bo'sh joy va tinish belgilari farq qilmaydi.":"Capital letters, spaces and punctuation are ignored.","Rasm yoki grafik (ixtiyoriy)":"Image or graph (optional)","Skrinshotni Ctrl+V bilan ham qo'yish mumkin.":"You can also paste a screenshot with Ctrl+V.","Rasm qo'yildi":"Image added","Kamida bitta to'g'ri javob yozing.":"Write at least one correct answer.","✍️ O'quvchilar javobni telefonda yozadi":"✍️ Students type the answer on their phones","to'g'ri yozdi":"answered correctly","Javobingizni yozing":"Type your answer","Javobni shu yerga yozing":"Type the answer here","Saqlash":"Save","Yuborish":"Send"});
 Object.assign(EN_EX,{"Mashq":"Practice","Sinf":"Class","Men":"Me","Sinov":"Test","Bo'limlar":"Sections","Barcha savol turlari":"All question types","✍️ Yozma":"✍️ Written","O'qituvchi bergan vazifalar, darsdagi jonli o'yin va sinfdoshlar bilan bellashuv.":"Homework from your teacher, live class games and duels with classmates.","Shaxsiy statistikangiz va o'zingiz qo'shgan savollar.":"Your personal statistics and the questions you added."});
 Object.assign(EN_EX,{"Natijalar":"Results","Testlar":"Tests","Jonli o'yin":"Live game","Admin":"Admin","Sinf va fan":"Class and subject","O'z testlaringizni tuzing va sinfga uy vazifasi yoki sinf testi sifatida bering.":"Build your own tests and assign them to a class as homework or a class test.","Darsda proyektorda jonli o'yin o'tkazing: o'quvchilar telefondan kod orqali qo'shiladi.":"Run a live game on the projector in class: students join from their phones with a code."});
-Object.assign(EN_EX,{"🏆 Fan reytingi":"🏆 Subject leaderboard","Maktabingiz o'quvchilari sizning faningiz bo'yicha: to'g'ri javoblar soni bo'yicha saralangan (barcha kurslar va darajalar jamlangan).":"Students of your school in your subject, ranked by number of correct answers (all courses and levels combined).","Butun maktab":"Whole school","to'g'ri":"correct","ishlangan":"done"});
+Object.assign(EN_EX,{"🏆 Fan reytingi":"🏆 Subject leaderboard","Maktabingiz o'quvchilari tanlangan fan bo'yicha: to'g'ri javoblar soni bo'yicha saralangan (barcha kurslar va darajalar jamlangan).":"Students of your school in the selected subject, ranked by number of correct answers (all courses and levels combined).","Butun maktab":"Whole school","to'g'ri":"correct","ishlangan":"done"});
 const MON=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'],MEN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const monRx=new RegExp('(\\d+)[- ]('+MON.join('|')+')\\b|\\b('+MON.join('|')+')( \\d{4})','gi');
 function toEn(s){
