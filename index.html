@@ -1467,7 +1467,8 @@ const SINF=["8.01. Ahmad Al-Farg'oniy","8.02. Ahmad Al-Farg'oniy",'9.01. Abu Ray
 /* Maktablar: yangi maktab qo'shish uchun shu ro'yxatga {id,nom,sinflar} qo'shiladi (id: faqat lotin harf/raqam) */
 /* O'zbekistondagi 14 ta Prezident maktabi (Toshkent viloyatida ikkita: Toshkent va Nurafshon), sinflar hammasida bir xil */
 const VIL=[["qr", "Qoraqalpog'iston Respublikasi", "Nukus", "Republic of Karakalpakstan", "Nukus"], ["an", "Andijon viloyati", "Andijon", "Andijan region", "Andijan"], ["bx", "Buxoro viloyati", "Buxoro", "Bukhara region", "Bukhara"], ["jz", "Jizzax viloyati", "Jizzax", "Jizzakh region", "Jizzakh"], ["qa", "Qashqadaryo viloyati", "Qarshi", "Kashkadarya region", "Karshi"], ["nv", "Navoiy viloyati", "Navoiy", "Navoi region", "Navoi"], ["pm", "Namangan viloyati", "Namangan", "Namangan region", "Namangan"], ["sm", "Samarqand viloyati", "Samarqand", "Samarkand region", "Samarkand"], ["sx", "Surxondaryo viloyati", "Termiz", "Surkhandarya region", "Termez"], ["sr", "Sirdaryo viloyati", "Guliston", "Syrdarya region", "Gulistan"], ["ts", "Toshkent viloyati", "Toshkent", "Tashkent region", "Tashkent"], ["tv", "Toshkent viloyati", "Nurafshon", "Tashkent region", "Nurafshon"], ["fr", "Farg'ona viloyati", "Farg'ona", "Fergana region", "Fergana"], ["xr", "Xorazm viloyati", "Xiva", "Khorezm region", "Khiva"]];
-const MAKTAB=VIL.map(([id,v,q])=>({id,vil:v,nom:q+' shahridagi Prezident maktabi',sinflar:SINF}));
+const SINF_AN=['8 BLUE','8 GREEN','9 BLUE','9 GREEN','10 BLUE','10 GREEN','11 BLUE','11 GREEN'];
+const MAKTAB=VIL.map(([id,v,q])=>({id,vil:v,nom:q+' shahridagi Prezident maktabi',sinflar:id==='an'?SINF_AN:SINF}));
 const MK=Object.fromEntries(MAKTAB.map(m=>[m.id,m]));
 const multi=()=>MAKTAB.length>1;
 const mkOf=id=>MK[id]||MK.pm;
@@ -1475,14 +1476,15 @@ const mkOpts=()=>MAKTAB.map(m=>`<option value="${esc(m.id)}">${esc(m.nom)}</opti
 const sinfOpts=(first,m='pm')=>'<option value="">'+first+'</option>'+mkOf(m).sinflar.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');
 /* reyting maydoni uchun sinf kodi: Prezident maktabi uchun eski "901" ko'rinishi saqlanadi */
 const csc=(m,s)=>!s?'':(m||'pm')==='pm'?scode(s):m+'_'+String(sk(s)).toLowerCase().replace(/[^a-z0-9]/g,'');
-const sk=s=>String(s||'').split(' ')[0].replace(/\.$/,'');
+const sk=s=>{s=String(s||'');const m=s.match(/^\d+\.\d+/);return m?m[0]:s};
 const TDOM='@ustoz.steam.test';
 const M_='Matematika',F_='Fizika',K_='Kimyo',B_='Biologiya',I_='Informatika (CS)';
-const TINFO={'mr.muhammadyusuf':[M_],'mr.oktay':[M_],'ms.endra':[M_],'mr.musoxon':[M_],'mr.nozim':[M_],'mr.jonathan':[M_],'ms.zamira':[M_],'mr.nodirbek':[I_],'mr.xumoyun':[I_],'mr.uche':[I_],'mr.saidjalol':[I_],'mr.rustamjon':[F_],'mr.kakai':[F_],'mr.umidjon':[F_],'ms.hazel':[F_],'mr.saydullo':[F_,K_,B_],'mr.abduxakim':[K_],'mr.sobidxon':[B_],'mr.wasif':[B_]};
+const TINFO={'mr.muhammadyusuf':[M_],'mr.oktay':[M_],'ms.endra':[M_],'mr.musoxon':[M_],'mr.nozim':[M_],'mr.jonathan':[M_],'ms.zamira':[M_],'mr.nodirbek':[I_],'mr.xumoyun':[I_],'mr.uche':[I_],'mr.saidjalol':[I_],'mr.rustamjon':[F_],'mr.kakai':[F_],'mr.umidjon':[F_],'ms.hazel':[F_],'mr.saydullo':[F_,K_,B_],'mr.abduxakim':[K_],'mr.sobidxon':[B_],'mr.wasif':[B_],'mr.gayratjon':[M_],'ms.odinaxon':[M_],'mr.nematjon':[M_],'mr.roberto':[M_],'mr.moises':[M_],'mr.michael':[M_],'mr.mirzoxid':[F_],'mr.avazbek':[F_],'mr.louie':[F_],'mr.azamjon':[K_],'ms.abbey':[K_],'ms.zulfira':[B_],'mr.munir':[B_],'mr.ulugbek':[I_],'mr.sherzodbek':[I_],'mr.farruxbek':[F_,K_,B_]};
+const TSCH={'mr.gayratjon':'an','ms.odinaxon':'an','mr.nematjon':'an','mr.roberto':'an','mr.moises':'an','mr.michael':'an','mr.mirzoxid':'an','mr.avazbek':'an','mr.louie':'an','mr.azamjon':'an','ms.abbey':'an','ms.zulfira':'an','mr.munir':'an','mr.ulugbek':'an','mr.sherzodbek':'an','mr.farruxbek':'an'};
 const tMyFans=u=>{if(!u||isAdmin(u))return null;const k=mail(u).toLowerCase().replace(TDOM,'');return TINFO[k]||null};
 const tFans=u=>null;
-const tMkOf=u=>u&&!isAdmin(u)?'pm':null;
-const TEACHERS={'mr.muhammadyusuf':'Mr. Muhammadyusuf','mr.oktay':'Mr. Oktay','ms.endra':'Ms. Endra','mr.musoxon':'Mr. Musoxon','mr.nozim':'Mr. Nozim','mr.jonathan':'Mr. Jonathan','ms.zamira':'Ms. Zamira','mr.nodirbek':'Mr. Nodirbek','mr.xumoyun':'Mr. Xumoyun','mr.uche':'Mr. Uche','mr.saidjalol':'Mr. Saidjalol','mr.rustamjon':'Mr. Rustamjon','mr.kakai':'Mr. Kakai','mr.umidjon':'Mr. Umidjon','ms.hazel':'Ms. Hazel','mr.saydullo':'Mr. Saydullo','mr.abduxakim':'Mr. Abduxakim','mr.sobidxon':'Mr. Sobidxon','mr.wasif':'Mr. Wasif'};
+const tMkOf=u=>u&&!isAdmin(u)?(TSCH[mail(u).toLowerCase().replace(TDOM,'')]||'pm'):null;
+const TEACHERS={'mr.muhammadyusuf':'Mr. Muhammadyusuf','mr.oktay':'Mr. Oktay','ms.endra':'Ms. Endra','mr.musoxon':'Mr. Musoxon','mr.nozim':'Mr. Nozim','mr.jonathan':'Mr. Jonathan','ms.zamira':'Ms. Zamira','mr.nodirbek':'Mr. Nodirbek','mr.xumoyun':'Mr. Xumoyun','mr.uche':'Mr. Uche','mr.saidjalol':'Mr. Saidjalol','mr.rustamjon':'Mr. Rustamjon','mr.kakai':'Mr. Kakai','mr.umidjon':'Mr. Umidjon','ms.hazel':'Ms. Hazel','mr.saydullo':'Mr. Saydullo','mr.abduxakim':'Mr. Abduxakim','mr.sobidxon':'Mr. Sobidxon','mr.wasif':'Mr. Wasif','mr.gayratjon':'Mr. G\'ayratjon','ms.odinaxon':'Ms. Odinaxon','mr.nematjon':'Mr. Nematjon','mr.roberto':'Mr. Roberto','mr.moises':'Mr. Moises','mr.michael':'Mr. Michael','mr.mirzoxid':'Mr. Mirzoxid','mr.avazbek':'Mr. Avazbek','mr.louie':'Mr. Louie','mr.azamjon':'Mr. Azamjon','ms.abbey':'Ms. Abbey','ms.zulfira':'Ms. Zulfira','mr.munir':'Mr. Munir','mr.ulugbek':'Mr. Ulug\'bek','mr.sherzodbek':'Mr. Sherzodbek','mr.farruxbek':'Mr. Farruxbek'};
 const mail=u=>((u&&u.email)||'').toLowerCase();
 const tName=u=>{const m=mail(u);return m.endsWith(TDOM)&&Object.hasOwn(TEACHERS,m.slice(0,-TDOM.length))?TEACHERS[m.slice(0,-TDOM.length)]:''};
 const isAdmin=u=>mail(u)===TEACHER;
