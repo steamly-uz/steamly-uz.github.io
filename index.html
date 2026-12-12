@@ -227,6 +227,20 @@ body.wait #authForm,body:not(.wait) #aWait,body.wait #vBox,body:not(.verify) #vB
 .ms .tw td:first-child{min-width:220px}
 @media(max-width:600px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.bx span:nth-child(even){visibility:hidden}.ex-set{grid-template-columns:minmax(0,1fr)}}
 #inst[hidden],#iosTip[hidden]{display:none}
+.fbd{width:min(560px,94vw)}
+.fbl{display:block;font-weight:600;margin:14px 0 6px}
+.fbr{display:flex;gap:8px;flex-wrap:wrap}
+.fbr button{font-size:28px;line-height:1;padding:8px 10px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;filter:grayscale(.7);opacity:.75;transition:transform .12s,filter .12s,opacity .12s}
+.fbr button:hover{transform:scale(1.08);opacity:1}
+.fbr button[aria-checked="true"]{filter:none;opacity:1;border-color:var(--ac,#1f8a5b);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac,#1f8a5b) 25%,transparent);transform:scale(1.08)}
+#fbF select,#fbF textarea{width:100%;box-sizing:border-box}
+.fbc{text-align:right;font-size:12px;color:var(--mut);margin:2px 0 10px}
+.flink{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.fbi{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--paper)}
+.fbi p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.fbi .fbm{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mut)}
+.fbi .fbm b{color:var(--ink)}
+.fbi .fbm .btn{margin-left:auto}
 .instd{border:0;border-radius:22px;padding:22px;width:min(720px,94vw);max-height:90vh;overflow:auto;background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .instd::backdrop{background:rgba(5,20,15,.55)}
 .instt{display:flex;align-items:center;justify-content:space-between;gap:12px}.instt h2{margin:0}
@@ -454,7 +468,7 @@ body.out .wrap{margin-top:-58px}
     <h1>Fanlar bo'yicha test mashqi</h1>
     <p class="sub">IGCSE (Pearson Edexcel va Cambridge), AS va A Level (Cambridge). Xato qilgan savolingiz tez-tez qaytadi, bilganingiz kamroq chiqadi.</p>
     <figure class="dq" id="dq" hidden><figcaption class="dql">💡 Kun iqtibosi</figcaption><blockquote id="dqT"></blockquote><p class="dqa" id="dqA"></p></figure>
-    <div class="ubar" id="ubar"><span class="uwho"><span class="uav nt" id="uAv" aria-hidden="true"></span><span><b id="uName"></b><span class="uemw"> · <span id="uEm" class="nt"></span></span> <span id="uBall"></span> <span id="offB" class="offb" hidden title="Internet yo'q. Mashq davom etadi, natijalar ulanganda saqlanadi.">📴 Oflayn</span></span></span><span class="uact"><button class="btn g" id="bkBtn" type="button">Kitoblar</button> <button class="btn g" id="out" type="button">Chiqish</button></span></div>
+    <div class="ubar" id="ubar"><span class="uwho"><span class="uav nt" id="uAv" aria-hidden="true"></span><span><b id="uName"></b><span class="uemw"> · <span id="uEm" class="nt"></span></span> <span id="uBall"></span> <span id="offB" class="offb" hidden title="Internet yo'q. Mashq davom etadi, natijalar ulanganda saqlanadi.">📴 Oflayn</span></span></span><span class="uact"><button class="btn g" id="fbBtn" type="button">💬 Fikr bildirish</button> <button class="btn g" id="bkBtn" type="button">Kitoblar</button> <button class="btn g" id="out" type="button">Chiqish</button></span></div>
     <p class="tip" id="iosTip" hidden>iPhone'ga o'rnatish: Safari'da «Ulashish» tugmasini bosing, keyin «Bosh ekranga qo'shish»ni tanlang.</p>
     <div class="seg" id="levels" role="group" aria-label="Daraja"></div>
   </div>
@@ -581,6 +595,23 @@ body.out .wrap{margin-top:-58px}
   </div>
 </dialog>
 <div id="live" class="live" hidden role="dialog" aria-modal="true" aria-label="Jonli o'yin"></div>
+<dialog id="fbD" class="instd fbd" aria-labelledby="fbH">
+  <div class="instt"><h2 id="fbH">💬 Fikr bildirish</h2><button class="lvx s" type="button" id="fbX" aria-label="Yopish">✕</button></div>
+  <p class="note">Sayt haqidagi fikringiz, taklifingiz yoki topgan xatoingizni yozing. Har bir fikrni o'qiymiz va saytni yaxshilashda foydalanamiz.</p>
+  <form id="fbF">
+    <div class="fbl">Saytga bahoingiz</div>
+    <div class="fbr" id="fbR" role="radiogroup" aria-label="Baho">
+      <button type="button" data-b="1" role="radio" aria-checked="false" title="Juda yomon">😞</button><button type="button" data-b="2" role="radio" aria-checked="false" title="Yomon">🙁</button><button type="button" data-b="3" role="radio" aria-checked="false" title="O'rtacha">😐</button><button type="button" data-b="4" role="radio" aria-checked="false" title="Yaxshi">🙂</button><button type="button" data-b="5" role="radio" aria-checked="false" title="A'lo">😍</button>
+    </div>
+    <label for="fbT" class="fbl">Turi</label>
+    <select id="fbT"><option value="taklif">💡 Taklif</option><option value="xato">🐞 Xato topdim</option><option value="savol">❓ Savol</option><option value="maqtov">❤️ Yoqdi</option><option value="boshqa">Boshqa</option></select>
+    <label for="fbM" class="fbl">Fikringiz</label>
+    <textarea id="fbM" maxlength="1000" rows="5" placeholder="Masalan: fizika savollarida xato bor, yoki qaysi funksiya yetishmayapti…"></textarea>
+    <div class="fbc"><span id="fbN">0</span>/1000</div>
+    <div class="row" style="justify-content:flex-start"><button class="btn" type="submit" id="fbS">Yuborish</button><button class="btn g" type="button" id="fbC">Bekor qilish</button></div>
+    <div class="err" id="fbE"></div>
+  </form>
+</dialog>
 <dialog id="certD" class="certd"><img id="certI" alt="Sertifikat"><div class="row"><button class="btn g" type="button" id="certX">Yopish</button><span class="ctl"><button class="btn g" type="button" id="certP">🖨 Chop etish</button><a class="btn" id="certA" download="sertifikat.png" href="#">Yuklab olish</a></span></div></dialog>
 <main class="wrap" id="repBox"><section class="acard wide repc" id="repB"><p class="empty">Yuklanmoqda…</p></section></main>
 <main class="wrap" id="teach">
@@ -630,6 +661,13 @@ body.out .wrap{margin-top:-58px}
     </form>
   </section>
   <div id="tRank"></div>
+  <section class="acard wide" id="fbA" hidden style="margin-top:18px">
+    <h2>💬 Foydalanuvchilar fikrlari</h2>
+    <p class="note">Saytdagi «Fikr bildirish» orqali yuborilgan fikrlar. Faqat administrator ko'radi.</p>
+    <div class="tbar"><select id="fbAT" aria-label="Turi"><option value="">Barcha turlar</option><option value="taklif">💡 Taklif</option><option value="xato">🐞 Xato</option><option value="savol">❓ Savol</option><option value="maqtov">❤️ Yoqdi</option><option value="boshqa">Boshqa</option></select><button class="btn g" type="button" id="fbAR">Yangilash</button></div>
+    <div class="tsum" id="fbAS"></div>
+    <div id="fbAL"></div>
+  </section>
   <section class="acard wide qed" id="qed" style="margin-top:18px">
     <h2>Savollarni boshqarish</h2>
     <p class="note">Bu yerda qilgan o'zgarishlaringiz barcha o'quvchilarga ko'rinadi (sahifani qayta ochganda). Asl savolni tahrirlasangiz yoki yashirsangiz, «Asl holiga qaytarish» bilan qaytarib olasiz.</p>
@@ -671,7 +709,7 @@ body.out .wrap{margin-top:-58px}
 </main>
 <footer class="foot" id="foot">
   <div class="fcr"><b class="nt">Abdullo Abdullayev, NamPS student</b></div>
-  <div><span class="nt">Steamly UZ</span> · <span>O'zbekiston Prezident maktablari</span> · <span>Xato topsangiz, o'qituvchingizga ayting.</span></div>
+  <div><span class="nt">Steamly UZ</span> · <span>O'zbekiston Prezident maktablari</span> · <button class="flink" type="button" id="fbFoot">Fikr, taklif yoki xato? Bizga yozing</button></div>
 </footer>
 <dialog id="bk" aria-labelledby="bkT">
   <div class="bkh">
@@ -733,6 +771,43 @@ const exM=()=>mode==='ex'||mode==='kc';
 const DN=t=>Math.floor(((t==null?Date.now():t)+5*36e5)/864e5),INT=[1,2,4,7,21];
 const due=g=>!!(g&&g.s&&g.d!=null&&DN()-g.d>=INT[Math.min(g.b||0,4)]);
 let nish={},nishInit=false;
+/* Fikr bildirish */
+let fbB=0;
+function fbOpen(){if(!me){toast("Fikr yuborish uchun avval tizimga kiring.");return}
+  fbB=0;$('fbF').reset();$('fbN').textContent='0';$('fbE').textContent='';$('fbS').disabled=false;
+  $('fbR').querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked','false'));$('fbD').showModal();setTimeout(()=>$('fbM').focus(),50)}
+$('fbBtn').addEventListener('click',fbOpen);$('fbFoot').addEventListener('click',fbOpen);
+$('fbX').addEventListener('click',()=>$('fbD').close());$('fbC').addEventListener('click',()=>$('fbD').close());
+$('fbD').addEventListener('click',e=>{if(e.target===$('fbD'))$('fbD').close()});
+$('fbR').addEventListener('click',e=>{const b=e.target.closest('button[data-b]');if(!b)return;fbB=+b.dataset.b;
+  $('fbR').querySelectorAll('button').forEach(x=>x.setAttribute('aria-checked',String(x===b)))});
+$('fbM').addEventListener('input',()=>{$('fbN').textContent=$('fbM').value.length});
+$('fbF').addEventListener('submit',async e=>{e.preventDefault();
+  const m=$('fbM').value.trim();$('fbE').textContent='';
+  if(m.length<3){$('fbE').textContent="Iltimos, fikringizni yozing.";return}
+  let last=0;try{last=+localStorage.getItem('fbLast')||0}catch(_){}
+  if(Date.now()-last<60000){$('fbE').textContent="Fikringiz qabul qilindi. Keyingisini bir daqiqadan so'ng yuborishingiz mumkin.";return}
+  $('fbS').disabled=true;
+  try{
+    await db.collection('fikrlar').add({uid:me.uid,email:mail(me),ism:(isT(me)?(tName(me)||"O'qituvchi"):ism)||'',maktab:isT(me)?'':(maktab||''),sinf:isT(me)?'':(sinf||''),
+      tur:$('fbT').value,baho:fbB,matn:m,vaqt:firebase.firestore.FieldValue.serverTimestamp()});
+    try{localStorage.setItem('fbLast',String(Date.now()))}catch(_){}
+    $('fbD').close();toast("Rahmat! Fikringiz yuborildi 🙏");
+    if(isAdmin(me))fbLoad();
+  }catch(err){$('fbS').disabled=false;$('fbE').textContent="Yuborib bo'lmadi. "+errMsg(err)}
+});
+const FBT={taklif:'💡 Taklif',xato:'🐞 Xato',savol:'❓ Savol',maqtov:'❤️ Yoqdi',boshqa:'Boshqa'},FBE=['','😞','🙁','😐','🙂','😍'];
+let FB=[];
+async function fbLoad(){$('fbAL').innerHTML='<p class="empty">Yuklanmoqda…</p>';
+  try{const qs=await db.collection('fikrlar').orderBy('vaqt','desc').limit(200).get();FB=[];qs.forEach(d=>FB.push(Object.assign({id:d.id},d.data())));fbDraw()}
+  catch(err){$('fbAL').innerHTML='';$('fbAS').textContent="Fikrlarni yuklab bo'lmadi. "+errMsg(err)}}
+function fbDraw(){const t=$('fbAT').value,L=FB.filter(x=>!t||x.tur===t),bs=FB.filter(x=>x.baho>0);
+  $('fbAS').innerHTML=`<span><b>${FB.length}</b> ta fikr</span>`+(bs.length?`<span>O'rtacha baho: <b>${(bs.reduce((a,x)=>a+x.baho,0)/bs.length).toFixed(1)}</b> / 5</span>`:'');
+  $('fbAL').innerHTML=L.length?L.map(x=>{const d=x.vaqt&&x.vaqt.toDate?x.vaqt.toDate():null;
+    return `<div class="fbi"><div class="fbm"><b>${esc(FBT[x.tur]||x.tur||'')}</b>${x.baho?`<span title="${x.baho}/5">${FBE[x.baho]||''}</span>`:''}<span>${esc(x.ism||'—')}${x.sinf?' · '+esc(sk(x.sinf)):''}${x.maktab&&multi()?' · '+esc(mkOf(x.maktab).nom):''}</span><span class="nt">${esc(x.email||'')}</span><span>${d?esc(d.toLocaleString('uz-UZ',{dateStyle:'short',timeStyle:'short'})):''}</span><button class="btn g s" type="button" data-fbd="${esc(x.id)}">O'chirish</button></div><p>${esc(x.matn||'')}</p></div>`}).join(''):'<p class="empty">Hozircha fikr yo\'q.</p>'}
+$('fbAT').addEventListener('change',fbDraw);$('fbAR').addEventListener('click',fbLoad);
+$('fbAL').addEventListener('click',async e=>{const b=e.target.closest('[data-fbd]');if(!b||!confirm("Bu fikr o'chirilsinmi?"))return;
+  try{await db.collection('fikrlar').doc(b.dataset.fbd).delete();FB=FB.filter(x=>x.id!==b.dataset.fbd);fbDraw()}catch(err){toast("O'chirib bo'lmadi. "+esc(errMsg(err)))}});
 function toast(h){const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.innerHTML=h;document.body.appendChild(t);setTimeout(()=>t.remove(),4500)}
 let EN_E=null,enLd=false;
 const exE=q=>q.gen?(document.documentElement.lang==='en'?q.en:q.e):document.documentElement.lang==='en'&&EN_E&&!/^c/.test(q.id)&&!OVR_has(q.id)&&EN_E[q.id]||q.e;
@@ -1543,7 +1618,7 @@ $('qList').addEventListener('click',async e=>{
 async function startTeacher(){
   $('uName').textContent=tName(me)||"O'qituvchi";$('uAv').textContent=(tName(me).replace(/^M[rs]+\.\s*/,'')[0]||'U').toUpperCase();$('uEm').textContent=tName(me)?mail(me).slice(0,-TDOM.length):mail(me);$('qed').hidden=!isAdmin(me);$('uBall').innerHTML='';document.body.className='t';
   $('tRank').appendChild($('rank'));
-  await bankP;await loadAll().catch(e=>{console.error(e);toast("Ba'zi savollar yuklanmadi. Sahifani yangilang.")});if(isAdmin(me)){await loadOvr();qeInit();await migrateRank()}hwInit();lvInit();loadT();loadRank();
+  await bankP;await loadAll().catch(e=>{console.error(e);toast("Ba'zi savollar yuklanmadi. Sahifani yangilang.")});if(isAdmin(me)){$('fbA').hidden=false;fbLoad();await loadOvr();qeInit();await migrateRank()}hwInit();lvInit();loadT();loadRank();
 }
 function cloudSave(){if(!me||isT(me)||tmr)return;tmr=setTimeout(push,300000)}
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&tmr)push()});
@@ -2213,6 +2288,7 @@ dqShow();document.addEventListener('visibilitychange',()=>{if(!document.hidden)d
 Object.assign(EN_EX,{"Viloyat": "Region", "Viloyatni tanlang": "Choose your region", "Avval viloyatni tanlang": "Choose your region first", "Maktab": "School", "Maktabingiz va sinfingizni tanlang": "Choose your school and class", "Avval viloyatingizni, keyin Prezident maktabingiz va sinfingizni tanlang. Natijalar va reyting maktab va sinflar bo'yicha ham ko'rsatiladi. Buni bir marta tanlaysiz.": "First choose your region, then your Presidential School and class. Results and rankings are also shown by school and class. You choose this only once.", "Viloyatingiz va maktabingizni tanlang.": "Choose your region and school.", "O'zbekiston Prezident maktablari": "Presidential Schools of Uzbekistan", "Qoraqalpog'iston Respublikasi": "Republic of Karakalpakstan", "Andijon viloyati": "Andijan region", "Buxoro viloyati": "Bukhara region", "Jizzax viloyati": "Jizzakh region", "Qashqadaryo viloyati": "Kashkadarya region", "Navoiy viloyati": "Navoi region", "Namangan viloyati": "Namangan region", "Samarqand viloyati": "Samarkand region", "Surxondaryo viloyati": "Surkhandarya region", "Sirdaryo viloyati": "Syrdarya region", "Toshkent viloyati": "Tashkent region", "Farg'ona viloyati": "Fergana region", "Xorazm viloyati": "Khorezm region"});
 Object.assign(EN_EX,{"Barcha maktablar":"All schools"},{"Nukus shahridagi Prezident maktabi": "Presidential School in Nukus", "Andijon shahridagi Prezident maktabi": "Presidential School in Andijan", "Buxoro shahridagi Prezident maktabi": "Presidential School in Bukhara", "Jizzax shahridagi Prezident maktabi": "Presidential School in Jizzakh", "Qarshi shahridagi Prezident maktabi": "Presidential School in Karshi", "Navoiy shahridagi Prezident maktabi": "Presidential School in Navoi", "Namangan shahridagi Prezident maktabi": "Presidential School in Namangan", "Samarqand shahridagi Prezident maktabi": "Presidential School in Samarkand", "Termiz shahridagi Prezident maktabi": "Presidential School in Termez", "Guliston shahridagi Prezident maktabi": "Presidential School in Gulistan", "Toshkent shahridagi Prezident maktabi": "Presidential School in Tashkent", "Nurafshon shahridagi Prezident maktabi": "Presidential School in Nurafshon", "Farg'ona shahridagi Prezident maktabi": "Presidential School in Fergana", "Xiva shahridagi Prezident maktabi": "Presidential School in Khiva"});
 Object.assign(EN_EX,{"o'quvchi ko'rsatilmoqda":"students shown","kurs natijasi":"course results","(bir o'quvchi bir nechta kursda ishlagan bo'lsa, har biri alohida qator)":"(a student who practised several courses has one row per course)","Barcha viloyatlar":"All regions"});
+Object.assign(EN_EX,{"💬 Fikr bildirish":"💬 Feedback","Fikr, taklif yoki xato? Bizga yozing":"Feedback, an idea or a bug? Write to us","Sayt haqidagi fikringiz, taklifingiz yoki topgan xatoingizni yozing. Har bir fikrni o'qiymiz va saytni yaxshilashda foydalanamiz.":"Tell us what you think of the site, suggest an idea or report a mistake. We read every message and use it to improve the site.","Saytga bahoingiz":"Your rating of the site","Turi":"Type","💡 Taklif":"💡 Idea","🐞 Xato topdim":"🐞 I found a mistake","❓ Savol":"❓ Question","❤️ Yoqdi":"❤️ I like it","Boshqa":"Other","Fikringiz":"Your message","Yuborish":"Send","Bekor qilish":"Cancel","Iltimos, fikringizni yozing.":"Please write your message.","Rahmat! Fikringiz yuborildi 🙏":"Thank you! Your feedback has been sent 🙏","Fikr yuborish uchun avval tizimga kiring.":"Please sign in to send feedback.","💬 Foydalanuvchilar fikrlari":"💬 User feedback","Saytdagi «Fikr bildirish» orqali yuborilgan fikrlar. Faqat administrator ko'radi.":"Messages sent through «Feedback» on the site. Only the administrator can see them.","Barcha turlar":"All types","🐞 Xato":"🐞 Mistake","ta fikr":"messages","Hozircha fikr yo'q.":"No feedback yet.","O'chirish":"Delete","Fikringiz qabul qilindi. Keyingisini bir daqiqadan so'ng yuborishingiz mumkin.":"Your feedback was received. You can send another one in a minute.","Masalan: fizika savollarida xato bor, yoki qaysi funksiya yetishmayapti…":"For example: a physics question has a mistake, or a feature you are missing…"});
 const MON=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'],MEN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const monRx=new RegExp('(\\d+)[- ]('+MON.join('|')+')\\b|\\b('+MON.join('|')+')( \\d{4})','gi');
 function toEn(s){
