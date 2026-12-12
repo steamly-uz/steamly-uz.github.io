@@ -294,6 +294,27 @@ body.wait #authForm,body:not(.wait) #aWait,body.wait #vBox,body:not(.verify) #vB
 .foot{max-width:980px;margin:0 auto;padding:6px max(4vw,16px) 40px;text-align:center;color:var(--mut);font-size:13px;line-height:1.6}
 .fcr{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--ink);font-size:14px;margin-bottom:8px;box-shadow:0 4px 14px rgba(10,40,40,.06)}
 @media print{.foot,.games{display:none!important}}
+.stabs{position:sticky;top:8px;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px;margin:16px 0 0;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh)}
+.stabs button{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:0;border-radius:13px;background:none;color:var(--ink);font:600 15px/1.1 Inter,system-ui,sans-serif;cursor:pointer;padding:6px 8px}
+.stabs button:hover{background:var(--accs)}
+.stabs button[aria-current="page"]{background:var(--acc);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--acc) 35%,transparent)}
+.sti{font-size:19px}
+.sbad{position:absolute;top:4px;right:8px;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#e5484d;color:#fff;font:700 12px/20px Inter,sans-serif;text-align:center}
+.stip{margin:14px 4px 0;color:var(--mut);font-size:14.5px}
+#app:not([data-t="mashq"]) [data-tab="mashq"],#app:not([data-t="sinf"]) [data-tab="sinf"],#app:not([data-t="reyting"]) [data-tab="reyting"],#app:not([data-t="men"]) [data-tab="men"]{display:none!important}
+#app[data-t="reyting"] .rank,#app[data-t="men"] #myStat{margin-top:16px}
+#app[data-t="sinf"] .games{margin-top:14px}
+#app[data-t="sinf"] .games>.hw{grid-column:1/-1;order:-1}
+#topics{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+#tsel{flex:1 1 260px;min-width:0}#qtsel{flex:0 1 210px;min-width:0}
+@media (max-width:640px){
+ .stabs{position:fixed;top:auto;bottom:0;left:0;right:0;margin:0;border-radius:18px 18px 0 0;padding:5px 6px calc(5px + env(safe-area-inset-bottom));grid-template-columns:repeat(4,1fr);border-bottom:0}
+ .stabs button{flex-direction:column;gap:2px;font-size:12px;min-height:52px}
+ .sbad{right:calc(50% - 26px)}
+ body:has(#app:not([hidden])){padding-bottom:76px}
+ #qtsel{flex:1 1 100%}
+}
+@media print{.stabs{display:none!important}}
 
 .fc{border:2px dashed color-mix(in srgb,var(--acc) 45%,var(--line));border-radius:20px;padding:18px 20px;cursor:pointer;background:var(--paper);transition:border-color .2s}
 .fc:hover{border-color:var(--acc)}.fc.fl{cursor:default;border-style:solid}
@@ -527,10 +548,13 @@ body.out .wrap{margin-top:-58px}
     </div>
   </section>
 </main>
-<main class="wrap" id="app">
-  <div class="shelf" id="subjects" role="group" aria-label="Fan"></div>
+<main class="wrap" id="app" data-t="mashq">
+  <nav class="stabs" id="sTabs" aria-label="Bo'limlar"><button type="button" data-st="mashq" aria-current="page"><span class="sti" aria-hidden="true">📚</span><span>Mashq</span></button><button type="button" data-st="sinf"><span class="sti" aria-hidden="true">🎮</span><span>Sinf</span><b class="sbad" id="sHw" hidden></b></button><button type="button" data-st="reyting"><span class="sti" aria-hidden="true">🏆</span><span>Reyting</span></button><button type="button" data-st="men"><span class="sti" aria-hidden="true">👤</span><span>Men</span></button></nav>
+  <p class="stip" data-tab="sinf">O'qituvchi bergan vazifalar, darsdagi jonli o'yin va sinfdoshlar bilan bellashuv.</p>
+  <p class="stip" data-tab="men">Shaxsiy statistikangiz va o'zingiz qo'shgan savollar.</p>
+  <div class="shelf" id="subjects" role="group" aria-label="Fan" data-tab="mashq"></div>
 
-  <section class="panel">
+  <section class="panel" data-tab="mashq">
     <div class="ring" id="ring"></div>
     <div>
       <div class="nums" id="stats"></div><div id="dueB"></div>
@@ -538,11 +562,11 @@ body.out .wrap{margin-top:-58px}
     </div>
   </section>
 
-  <section class="card" aria-live="polite">
+  <section class="card" aria-live="polite" data-tab="mashq">
     <div id="qb"></div>
   </section>
 
-  <div class="games">
+  <div class="games" data-tab="sinf">
   <section class="acard wide" id="lvBox">
     <h2><span class="gi" aria-hidden="true">🎮</span>Jonli o'yin</h2>
     <p class="note">O'qituvchi darsda jonli o'yin boshlasa, ekrandagi 6 xonali kodni shu yerga kiriting.</p>
@@ -565,7 +589,7 @@ body.out .wrap{margin-top:-58px}
   </section>
   </div>
 
-  <section class="acard wide rank" id="rank">
+  <section class="acard wide rank" id="rank" data-tab="reyting">
     <h2>Reyting</h2>
     <p class="note">Har bir to'g'ri javob uchun 10 ball. Bitta savol uchun kuniga faqat bir marta ball beriladi.</p>
     <div class="rtop"><div class="seg rtabs" id="rTabs" role="group" aria-label="Davr"><button type="button" data-r="kun" aria-pressed="true">Bugun</button><button type="button" data-r="hafta" aria-pressed="false">Shu hafta</button><button type="button" data-r="oy" aria-pressed="false">Shu oy</button><button type="button" data-r="kc" aria-pressed="false">🎯 Musobaqa</button></div><button class="btn g" id="rRe" type="button">Yangilash</button><select id="rSinf" aria-label="Sinf"></select></div>
@@ -574,12 +598,12 @@ body.out .wrap{margin-top:-58px}
     <div id="sinR"></div>
   </section>
 
-  <details id="myStat" class="ms">
+  <details id="myStat" class="ms" data-tab="men">
     <summary>Mening statistikam</summary>
     <div id="msB"></div>
   </details>
 
-  <details id="addBox">
+  <details id="addBox" data-tab="men">
     <summary>O'z savolingizni qo'shish</summary>
     <p class="note">O'qituvchi bergan qog'oz yoki o'tgan yillar savollarini shu yerga kiriting. Savol yuqorida tanlangan fanga qo'shiladi va hisobingizda saqlanadi.</p>
     <form id="addForm">
@@ -1118,7 +1142,9 @@ function chips(){
   const te=Object.entries(TOP());
   $('topics').innerHTML=te.length>6?`<select id="tsel" aria-label="Mavzu"><option value="0">Barcha mavzular (${te.length} ta)</option>${te.map(([k,v])=>`<option class="nt" value="${k}" ${+k===topic?'selected':''}>${v}</option>`).join('')}</select>`:[[0,'Hammasi'],...te].map(([k,v])=>`<button class="chip" data-t="${k}" aria-pressed="${+k===topic}">${+k?'<span class="nt">'+v+'</span>':v}</button>`).join('');
   const nw=all().filter(q=>q.a===-1).length,nd=all().filter(q=>due(prog[q.id])).length;
-  $('modes').innerHTML='<span class="glbl">Rejim</span>'+[['mix','Aralash'],['x','Xatolar'],['new','Yangilar'],['due','🔁 Takrorlash'+(nd?' · '+nd:'')],['fc','🃏 Kartochkalar'],['ex','⏱ Imtihon'],['kc','🎯 Kunlik musobaqa']].map(([k,v])=>`<button class="chip" data-m="${k}" aria-pressed="${k===mode}">${v}</button>`).join('')+`<span class="sepv"></span><span class="glbl">Savol turi</span>`+[['all','Hamma tur'],['mcq','A–D test'],['g','📈 Grafikli'],['w','Yozma'+(nw?'':' · yo\'q')]].map(([k,v])=>`<button class="chip" data-qt="${k}" aria-pressed="${exM()?k==='mcq':k===qtype}" ${exM()?'disabled':''}>${v}</button>`).join('');
+  const mb=L=>L.map(([k,v])=>`<button class="chip" data-m="${k}" aria-pressed="${k===mode}">${v}</button>`).join('');
+  $('modes').innerHTML='<span class="glbl">Mashq</span>'+mb([['mix','Aralash'],['x','Xatolar'],['new','Yangilar'],['due','🔁 Takrorlash'+(nd?' · '+nd:'')],['fc','🃏 Kartochkalar']])+'<span class="sepv"></span><span class="glbl">Sinov</span>'+mb([['ex','⏱ Imtihon'],['kc','🎯 Kunlik musobaqa']]);
+  const qv=exM()?'mcq':qtype;$('topics').insertAdjacentHTML('beforeend',`<select id="qtsel" aria-label="Savol turi" ${exM()?'disabled':''}>${[['all','Barcha savol turlari'],['mcq','A–D test'],['g','📈 Grafikli'],['w','✍️ Yozma'+(nw?'':' · yo\'q')]].map(([k,v])=>`<option value="${k}" ${k===qv?'selected':''} ${k==='w'&&!nw?'disabled':''}>${v}</option>`).join('')}</select>`);
   $('fT').innerHTML=te.map(([k,v])=>`<option class="nt" value="${k}">${v}</option>`).join('');
   shelf();
 }
@@ -1323,6 +1349,12 @@ function myStat(){
   $('msB').innerHTML=h;
 }
 $('myStat').addEventListener('toggle',myStat);
+function sTab(t){if(!['mashq','sinf','reyting','men'].includes(t))t='mashq';const A=$('app');if(A.dataset.t===t)return;A.dataset.t=t;
+  $('sTabs').querySelectorAll('[data-st]').forEach(b=>{if(b.dataset.st===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  if(t==="men"){const d=$("myStat");if(d.open)myStat();else d.open=true}
+  const y=A.getBoundingClientRect().top+scrollY-8;if(scrollY>y)scrollTo({top:y})}
+$('sTabs').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b)sTab(b.dataset.st)});
+{const q=$('qb'),si=q.scrollIntoView.bind(q);q.scrollIntoView=o=>{sTab('mashq');si(o)}}
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t||t.disabled&&!t.classList.contains('op'))return;
   if(t.dataset.xo!==undefined){exAns(+t.dataset.xo);return}
@@ -1370,7 +1402,8 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('submit',e=>{if(e.target.id==='wf'){e.preventDefault();answerW($('wi').value)}
   else if(e.target.id==='xwf'){e.preventDefault();if(!exRun())return;EX.ans[EX.i]=$('xw').value;if(EX.i<EX.qs.length-1)EX.i++;exDraw();const w=$('xw');if(w)w.focus({preventScroll:true})}});
 document.addEventListener('input',e=>{if(e.target.id==='xw'&&exRun()){EX.ans[EX.i]=e.target.value;const b=document.querySelector(`[data-xg="${EX.i}"]`);if(b)b.classList.toggle('a',!!e.target.value.trim());const d=document.querySelector('#qb .sess');if(d)d.textContent='Javob berilgan: '+EX.ans.filter(xHas).length+' / '+EX.qs.length}});
-document.addEventListener('change',e=>{if(e.target.id==='tsel'){if(!exLeave()){e.target.value=String(topic);return}topic=+e.target.value;next()}});
+document.addEventListener('change',e=>{if(e.target.id==='tsel'){if(!exLeave()){e.target.value=String(topic);return}topic=+e.target.value;next()}
+  else if(e.target.id==='qtsel'){if(!exLeave()){e.target.value=qtype;return}qtype=e.target.value;chips();next()}});
 function mine(){
   const my=custom.filter(q=>q.c===course());
   $('mine').innerHTML=my.length?my.map(q=>`<li><span class="nt">${esc(q.q.slice(0,80))}${q.q.length>80?'…':''}</span><button class="btn g" data-del="${q.id}">O'chirish</button></li>`).join(''):"<li class=\"note\">Bu fanda hali o'z savolingiz yo'q.</li>";
@@ -1872,7 +1905,7 @@ async function loadHw(){
 function drawHw(){
   const td=dayKey(),old=dayKey(Date.now()-14*864e5);
   const L=VZ.filter(v=>COURSES[v.c]&&v.muddat>=old&&(v.muddat>=td||vaz[v.id])).sort((a,b)=>a.muddat<b.muddat?-1:a.muddat>b.muddat?1:0);
-  $('hwBox').hidden=!L.length;
+  $('hwBox').hidden=!L.length;{const n=L.filter(v=>!vaz[v.id]&&v.muddat>=td).length;$('sHw').hidden=!n;$('sHw').textContent=n}
   $('hwL').innerHTML=L.map(v=>{const r=vaz[v.id],T=COURSES[v.c],exp=v.muddat<td;
     const st=r&&!r.ch?`${pcT(Math.round(r.r/r.n*100))} <span>Topshirildi: ${r.r} / ${r.n}</span>`:r?`<span class="err">Boshlangan, lekin yakunlanmagan</span>`:exp?`<span class="err">Muddati o'tgan</span>`:`<button class="btn s" type="button" data-hw="${esc(v.id)}">Boshlash</button>`;
     return `<div class="hwi"><div><b class="nt">${esc(T.name)}</b><br><small>${v.nom?`<span class="nt">📝 ${esc(v.nom)}</span>`:v.t?`<span class="nt">${esc(T.topics[v.t]||'')}</span>`:'<span>Barcha mavzular</span>'} · <span>${v.n} ta savol</span> · <span>${v.min} daqiqa</span>${v.ustoz?` · <span class="nt">${esc(v.ustoz)}</span>`:''}</small><br><small><span>Muddat:</span> <span>${esc(LBL.kun(v.muddat))}</span></small></div><div class="hws">${st}</div></div>`}).join('');
@@ -2469,6 +2502,7 @@ Object.assign(EN_EX,{"o'quvchi ko'rsatilmoqda":"students shown","kurs natijasi":
 Object.assign(EN_EX,{"💬 Fikr bildirish":"💬 Feedback","Fikr, taklif yoki xato? Bizga yozing":"Feedback, an idea or a bug? Write to us","Sayt haqidagi fikringiz, taklifingiz yoki topgan xatoingizni yozing. Har bir fikrni o'qiymiz va saytni yaxshilashda foydalanamiz.":"Tell us what you think of the site, suggest an idea or report a mistake. We read every message and use it to improve the site.","Saytga bahoingiz":"Your rating of the site","Turi":"Type","💡 Taklif":"💡 Idea","🐞 Xato topdim":"🐞 I found a mistake","❓ Savol":"❓ Question","❤️ Yoqdi":"❤️ I like it","Boshqa":"Other","Fikringiz":"Your message","Yuborish":"Send","Bekor qilish":"Cancel","Iltimos, fikringizni yozing.":"Please write your message.","Rahmat! Fikringiz yuborildi 🙏":"Thank you! Your feedback has been sent 🙏","Fikr yuborish uchun avval tizimga kiring.":"Please sign in to send feedback.","💬 Foydalanuvchilar fikrlari":"💬 User feedback","Saytdagi «Fikr bildirish» orqali yuborilgan fikrlar. Faqat administrator ko'radi.":"Messages sent through «Feedback» on the site. Only the administrator can see them.","Barcha turlar":"All types","🐞 Xato":"🐞 Mistake","ta fikr":"messages","Hozircha fikr yo'q.":"No feedback yet.","O'chirish":"Delete","Fikringiz qabul qilindi. Keyingisini bir daqiqadan so'ng yuborishingiz mumkin.":"Your feedback was received. You can send another one in a minute.","Masalan: fizika savollarida xato bor, yoki qaysi funksiya yetishmayapti…":"For example: a physics question has a mistake, or a feature you are missing…"});
 Object.assign(EN_EX,{"📝 Mening testlarim":"📝 My tests","O'zingiz savol yozib yoki savollar bankidan tanlab test tuzing. Tayyor testni sinfga vazifa (nazorat ishi) qilib berishingiz yoki jonli o'yinda o'tkazishingiz mumkin.":"Build a test by writing your own questions or picking them from the question bank. You can then set it as homework (a class test) or run it as a live game.","+ Yangi test":"+ New test","Yangi test":"New test","Testni tahrirlash":"Edit test","Test nomi":"Test name","Masalan: 9-sinf, Kimyo, 3-chorak nazorat ishi":"For example: Year 9 Chemistry, term 3 test","Savollar:":"Questions:","Yangi savol yozish":"Write a new question","Savol matni":"Question text","To'g'ri javob":"Correct answer","Rasm (ixtiyoriy)":"Image (optional)","Rasmni olib tashlash":"Remove image","Izoh (ixtiyoriy, natijada ko'rsatiladi)":"Explanation (optional, shown in the results)","Savolni qo'shish":"Add question","O'zgarishni saqlash":"Save changes","Tahrirni bekor qilish":"Cancel editing","📚 Savollar bankidan qo'shish":"📚 Add from the question bank","Qidirish":"Search","Savol matnidan so'z":"A word from the question","Testni saqlash":"Save test","Savollar":"Questions","Savollar bankidan (tasodifiy)":"From the question bank (random)","Vazifa berish":"Set as homework","🎮 Jonli o'yin":"🎮 Live game","Tahrirlash":"Edit","Hali test tuzilmagan. «+ Yangi test» tugmasini bosing.":"No tests yet. Press «+ New test».","ta savol":"questions","+ Qo'shish":"+ Add","✓ Qo'shilgan":"✓ Added","Savol topilmadi.":"No questions found.","Test saqlandi":"Test saved","Savol qo'shildi":"Question added","Savol yangilandi":"Question updated","Ustoz testi":"Teacher's test","Testga nom bering.":"Give the test a name.","Testga kamida bitta savol qo'shing.":"Add at least one question to the test.","Savol matnini yozing.":"Write the question text.","To'rtala javob variantini yozing.":"Fill in all four answer options.","Bitta testda ko'pi bilan 60 ta savol bo'ladi.":"A test can have at most 60 questions.","Vazifa berish uchun yuqorida bitta sinfni tanlang.":"Choose one class above to set homework.","(grafik bilan)":"(with a graph)"});
 Object.assign(EN_EX,{"🔘 A–D test":"🔘 Multiple choice","✍️ Yozma javob":"✍️ Written answer","To'g'ri javob(lar): har bir qabul qilinadigan variant alohida qatorda":"Correct answer(s): one accepted answer per line","Katta-kichik harf, bo'sh joy va tinish belgilari farq qilmaydi.":"Capital letters, spaces and punctuation are ignored.","Rasm yoki grafik (ixtiyoriy)":"Image or graph (optional)","Skrinshotni Ctrl+V bilan ham qo'yish mumkin.":"You can also paste a screenshot with Ctrl+V.","Rasm qo'yildi":"Image added","Kamida bitta to'g'ri javob yozing.":"Write at least one correct answer.","✍️ O'quvchilar javobni telefonda yozadi":"✍️ Students type the answer on their phones","to'g'ri yozdi":"answered correctly","Javobingizni yozing":"Type your answer","Javobni shu yerga yozing":"Type the answer here","Saqlash":"Save","Yuborish":"Send"});
+Object.assign(EN_EX,{"Mashq":"Practice","Sinf":"Class","Men":"Me","Sinov":"Test","Bo'limlar":"Sections","Barcha savol turlari":"All question types","✍️ Yozma":"✍️ Written","O'qituvchi bergan vazifalar, darsdagi jonli o'yin va sinfdoshlar bilan bellashuv.":"Homework from your teacher, live class games and duels with classmates.","Shaxsiy statistikangiz va o'zingiz qo'shgan savollar.":"Your personal statistics and the questions you added."});
 const MON=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'],MEN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const monRx=new RegExp('(\\d+)[- ]('+MON.join('|')+')\\b|\\b('+MON.join('|')+')( \\d{4})','gi');
 function toEn(s){
