@@ -1242,11 +1242,9 @@ let vaz={},VZ=[],hisTok='',mkD=0,TU=[],THW=[],MKC=null,sinD=0,sinW='',SINC=null,
 let me=null,ism='',newName='',tmr=null,amode='in',TR=[],sinf='',newSinf='',maktab='pm',newMk='';
 const SINF=["8.01. Ahmad Al-Farg'oniy","8.02. Ahmad Al-Farg'oniy",'9.01. Abu Rayhon Beruniy','9.02. Abu Rayhon Beruniy','10.01. Abu Nasr Farobiy','10.02. Abu Nasr Farobiy','11.01. Alisher Navoiy','11.02. Alisher Navoiy'];
 /* Maktablar: yangi maktab qo'shish uchun shu ro'yxatga {id,nom,sinflar} qo'shiladi (id: faqat lotin harf/raqam) */
-/* O'zbekistondagi 14 ta Prezident maktabi (har viloyatda bittadan). Namangan sinflari nomli,
-   qolganlari uchun umumiy ro'yxat: maktab haqiqiy sinf nomlarini bersa, shu yerda almashtiriladi */
-const SINF_UM=[];for(let g=5;g<=11;g++)for(let k=1;k<=3;k++)SINF_UM.push(g+'.0'+k);
+/* O'zbekistondagi 14 ta Prezident maktabi (har viloyatda bittadan), sinflar hammasida bir xil */
 const VIL=[["qr", "Qoraqalpog'iston Respublikasi", "Qoraqalpog'iston", "Republic of Karakalpakstan", "Karakalpakstan"], ["an", "Andijon viloyati", "Andijon", "Andijan region", "Andijan"], ["bx", "Buxoro viloyati", "Buxoro", "Bukhara region", "Bukhara"], ["jz", "Jizzax viloyati", "Jizzax", "Jizzakh region", "Jizzakh"], ["qa", "Qashqadaryo viloyati", "Qashqadaryo", "Kashkadarya region", "Kashkadarya"], ["nv", "Navoiy viloyati", "Navoiy", "Navoi region", "Navoi"], ["pm", "Namangan viloyati", "Namangan", "Namangan region", "Namangan"], ["sm", "Samarqand viloyati", "Samarqand", "Samarkand region", "Samarkand"], ["sx", "Surxondaryo viloyati", "Surxondaryo", "Surkhandarya region", "Surkhandarya"], ["sr", "Sirdaryo viloyati", "Sirdaryo", "Syrdarya region", "Syrdarya"], ["tv", "Toshkent viloyati", "Toshkent viloyati", "Tashkent region", "Tashkent region"], ["fr", "Farg'ona viloyati", "Farg'ona", "Fergana region", "Fergana"], ["xr", "Xorazm viloyati", "Xorazm", "Khorezm region", "Khorezm"], ["ts", "Toshkent shahri", "Toshkent shahri", "Tashkent city", "Tashkent city"]];
-const MAKTAB=VIL.map(([id,v,q])=>({id,vil:v,nom:'Prezident maktabi ('+q+')',sinflar:id==='pm'?SINF:SINF_UM}));
+const MAKTAB=VIL.map(([id,v,q])=>({id,vil:v,nom:'Prezident maktabi ('+q+')',sinflar:SINF}));
 const MK=Object.fromEntries(MAKTAB.map(m=>[m.id,m]));
 const multi=()=>MAKTAB.length>1;
 const mkOf=id=>MK[id]||MK.pm;
