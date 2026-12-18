@@ -695,6 +695,84 @@ body:not(.out) .dqa{color:rgba(255,255,255,.85);font-size:13.5px;font-weight:500
  body:not(.out) .dq blockquote{font-size:15px;-webkit-line-clamp:4}
 }
 #bkBtn[hidden]{display:none!important}
+
+/* ===== WOW qatlami: jonli va qiziqarli dizayn ===== */
+.top{isolation:isolate}
+.top::before,.top::after{content:'';position:absolute;z-index:-1;border-radius:50%;filter:blur(60px);pointer-events:none;opacity:.55}
+.top::before{width:520px;height:520px;left:-160px;top:-220px;background:radial-gradient(circle,#3b6cff 0%,transparent 65%)}
+.top::after{width:460px;height:460px;right:-120px;bottom:-260px;background:radial-gradient(circle,#18b392 0%,transparent 65%)}
+.top .deco{transform-origin:50% 50%}
+.wstar{position:absolute;z-index:-1;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.0;pointer-events:none}
+.top h1{-webkit-text-fill-color:transparent;background-image:linear-gradient(92deg,currentColor 0%,currentColor 55%,#f5c451 75%,#7fe3c9 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text}
+.wfeat{display:none;flex-wrap:wrap;gap:10px;margin:0 0 22px;padding:0;list-style:none}
+body.out .wfeat{display:flex}
+.wfeat li{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;font:500 14px Inter,sans-serif;backdrop-filter:blur(6px)}
+.wfeat li b{font:700 16px Inter,sans-serif;color:#f5c451}
+.wfeat li span.e{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.12);font-size:15px}
+@media(max-width:600px){body.out .wfeat{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:16px}.wfeat li{padding:6px 10px 6px 6px;font-size:12.5px;gap:6px}.wfeat li b{font-size:14px}.wfeat li span.e{width:22px;height:22px;font-size:12px}}
+
+/* fan kartalari */
+.sc{position:relative;overflow:hidden;isolation:isolate}
+.sc::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--c) 16%,transparent),transparent 60%);opacity:.7;transition:opacity .25s}
+.sc::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;z-index:-1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);opacity:0}
+.sc:hover:not(:disabled)::before,.sc[aria-pressed=true]::before{opacity:1}
+.sc .ic{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.bar i{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));position:relative;overflow:hidden}
+
+/* savol kartasi */
+.ch{background:linear-gradient(115deg,var(--acc),color-mix(in srgb,var(--acc) 60%,#5b8cff));background-size:200% 200%}
+.op .lz{transition:background .2s,color .2s,border-color .2s,transform .2s}
+.op:hover:not(:disabled) .lz{background:var(--acc);border-color:var(--acc);color:#fff;transform:scale(1.06)}
+.btn{transition:transform .12s,box-shadow .2s,filter .2s}
+.btn:not(.g):not(:disabled):hover{box-shadow:0 6px 18px color-mix(in srgb,var(--acc) 30%,transparent);transform:translateY(-1px)}
+.btn:active:not(:disabled),.chip:active,.sc:active:not(:disabled),.op:active:not(:disabled){transform:scale(.97)}
+.chip{transition:background .2s,border-color .2s,color .2s,transform .12s}
+
+/* ketma-ketlik va konfetti */
+.wcf{position:fixed;z-index:9999;pointer-events:none;width:9px;height:14px;border-radius:2px;will-change:transform,opacity}
+.wtoast{position:fixed;left:50%;top:18px;z-index:9998;transform:translate(-50%,-140%);display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;background:linear-gradient(100deg,#ff8a3d,#f5c451);color:#2a1600;font:700 15.5px Inter,sans-serif;box-shadow:0 12px 30px rgba(255,138,61,.35);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .3s,visibility .3s;pointer-events:none}
+.wtoast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.wtoast i{font-style:normal;font-size:20px}
+.wstreak{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:2px 10px;border-radius:999px;background:linear-gradient(100deg,#ff8a3d,#f5c451);color:#2a1600;font:700 12.5px Inter,sans-serif;vertical-align:middle}
+
+@media(prefers-reduced-motion:no-preference){
+ .top::before{animation:wblob1 18s ease-in-out infinite alternate}
+ .top::after{animation:wblob2 22s ease-in-out infinite alternate}
+ .top .deco{animation:wspin 90s linear infinite}
+ .wstar{animation:wtw 4s ease-in-out infinite}
+ .top h1{animation:wshine 9s ease-in-out infinite}
+ .wfeat li{animation:wup .6s both}
+ .wfeat li:nth-child(2){animation-delay:.08s}.wfeat li:nth-child(3){animation-delay:.16s}.wfeat li:nth-child(4){animation-delay:.24s}
+ body.out .acard{animation:wup .7s .1s both}
+ .shelf .sc{animation:wup .55s both}
+ .shelf .sc:nth-child(2){animation-delay:.05s}.shelf .sc:nth-child(3){animation-delay:.1s}.shelf .sc:nth-child(4){animation-delay:.15s}.shelf .sc:nth-child(5){animation-delay:.2s}
+ .panel{animation:wup .6s .15s both}
+ .card{animation:wup .6s .22s both}
+ .sc:hover:not(:disabled){transform:translateY(-4px)}
+ .sc:hover:not(:disabled) .ic{transform:rotate(-8deg) scale(1.12)}
+ .sc:hover:not(:disabled)::after{animation:wsheen .8s ease}
+ .bar i::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:wbar 2.6s ease-in-out infinite}
+ .ch{animation:wgrad 8s ease infinite}
+ .qb.wenter{animation:wslide .45s cubic-bezier(.2,.8,.2,1)}
+ .qb.wenter .op{animation:wup .4s both}
+ .qb.wenter .op:nth-child(2){animation-delay:.05s}.qb.wenter .op:nth-child(3){animation-delay:.1s}.qb.wenter .op:nth-child(4){animation-delay:.15s}
+ .card.wshake{animation:wshake .45s}
+ .fb{animation:wup .35s both}
+ .op.ok .lz{animation:wpopz .5s cubic-bezier(.34,1.56,.64,1)}
+ .wstreak{animation:wpopz .5s cubic-bezier(.34,1.56,.64,1)}
+}
+@keyframes wblob1{to{transform:translate(160px,90px) scale(1.15)}}
+@keyframes wblob2{to{transform:translate(-200px,-60px) scale(1.2)}}
+@keyframes wspin{to{transform:rotate(360deg)}}
+@keyframes wtw{0%,100%{opacity:0}50%{opacity:.8}}
+@keyframes wshine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@keyframes wup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes wsheen{from{left:-60%;opacity:1}to{left:130%;opacity:1}}
+@keyframes wbar{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes wgrad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes wslide{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+@keyframes wshake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes wpopz{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
 </style>
 </head>
 <body class="out wait">
@@ -2893,6 +2971,44 @@ dlg.addEventListener('scroll',()=>{if(R.hidden||!pages.length||document.activeEl
 R.addEventListener('contextmenu',e=>e.preventDefault());
 R.addEventListener('dragstart',e=>e.preventDefault());
 }
+</script>
+<script>
+/* WOW qatlami: yulduzlar, savol animatsiyasi, ketma-ketlik va konfetti */
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const top=document.querySelector('.top'),tin=document.querySelector('.tin'),sub=document.querySelector('.top .sub');
+if(top&&!RM)for(let i=0;i<26;i++){const s=document.createElement('i');s.className='wstar';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*4).toFixed(2)+'s';s.style.animationDuration=(3+Math.random()*4).toFixed(2)+'s';top.appendChild(s)}
+if(sub&&tin){const n=(()=>{try{let c=0;for(const k in (window.__DATA||{}))c+=(window.__DATA[k]||[]).length;return c}catch(e){return 0}})();
+ const ul=document.createElement('ul');ul.className='wfeat';ul.setAttribute('aria-label',"Imkoniyatlar");
+ const big=n>16000?Math.floor(n/1000)*1000:16000;
+ ul.innerHTML=`<li><span class="e" aria-hidden="true">📚</span><b data-n="${big}">${big.toLocaleString('ru-RU')}</b>+ savol</li><li><span class="e" aria-hidden="true">🧪</span><b>5</b> fan</li><li><span class="e" aria-hidden="true">🏫</span><b>14</b> Prezident maktabi</li><li><span class="e" aria-hidden="true">🏆</span>Reyting va bellashuvlar</li>`;
+ sub.after(ul);
+ if(!RM){const b=ul.querySelector('b[data-n]'),T=+b.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400),v=Math.round(T*(1-Math.pow(1-k,3)));b.textContent=v.toLocaleString('ru-RU');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}
+
+const toast=document.createElement('div');toast.className='wtoast';toast.setAttribute('role','status');document.body.appendChild(toast);let tt;
+function say(ic,txt){toast.innerHTML=`<i aria-hidden="true">${ic}</i>${txt}`;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2200)}
+const COL=['#f5c451','#18b392','#3b6cff','#ff6b6b','#b07cff','#ff8a3d'];
+function boom(el,n){if(RM||!el)return;const r=el.getBoundingClientRect(),x0=r.left+Math.min(r.width,160)/2,y0=r.top+r.height/2;
+ for(let i=0;i<n;i++){const c=document.createElement('i');c.className='wcf';c.style.background=COL[i%COL.length];c.style.left=x0+'px';c.style.top=y0+'px';document.body.appendChild(c);
+  const a=Math.random()*Math.PI*2,v=120+Math.random()*220,dx=Math.cos(a)*v,dy=Math.sin(a)*v-180,rot=Math.random()*720-360;
+  c.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${dx}px,${dy+260}px) rotate(${rot}deg)`,opacity:0}],{duration:1100+Math.random()*500,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>c.remove()}}
+
+let streak=0,lastQ='';
+const qb=document.getElementById('qb'),card=qb&&qb.closest('.card');
+if(qb)new MutationObserver(()=>{
+ const q=qb.querySelector('.q'),inner=qb.querySelector('.qb'),t=q?q.textContent:'';
+ if(inner&&t&&t!==lastQ){lastQ=t;inner.classList.remove('wenter');void inner.offsetWidth;inner.classList.add('wenter')}
+ const fb=qb.querySelector('.fb');
+ if(fb&&!fb.dataset.w){fb.dataset.w=1;
+  if(fb.classList.contains('no')){streak=0;if(card&&!RM){card.classList.remove('wshake');void card.offsetWidth;card.classList.add('wshake')}}
+  else{streak++;const b=fb.querySelector('b');if(b&&streak>=2){const s=document.createElement('span');s.className='wstreak';s.textContent='🔥 '+streak;b.appendChild(s)}
+   boom(qb.querySelector('.op.ok')||fb,streak>=5?46:22);
+   if(streak===3)say('🔥',"3 ta ketma-ket to'g'ri! Zo'r ketyapsiz");
+   else if(streak===5)say('⚡',"5 ta ketma-ket! To'xtab bo'lmaydi");
+   else if(streak===10)say('🏆',"10 ta ketma-ket! Haqiqiy chempion");
+   else if(streak>10&&streak%5===0)say('🚀',streak+" ta ketma-ket to'g'ri!")}}
+}).observe(qb,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>
