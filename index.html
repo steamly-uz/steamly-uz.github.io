@@ -1105,7 +1105,7 @@ body.out .wfeat{display:flex}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
-<script>window.__DATA={};window.__SVM={"edx-math":{"f":"s/edx-math.7935a5bb82.js","n":2252},"cam-phys-as":{"f":"s/cam-phys-as.5037d60f0f.js","n":675},"cig-math":{"f":"s/cig-math.cae4b0ad57.js","n":990},"cam-cs-a":{"f":"s/cam-cs-a.ef16a9e906.js","n":361},"cam-chem-a":{"f":"s/cam-chem-a.cc29f6a172.js","n":540},"cig-phys":{"f":"s/cig-phys.dfcc55ef80.js","n":1125},"cam-cs-as":{"f":"s/cam-cs-as.da8c956df8.js","n":583},"edx-chem":{"f":"s/edx-chem.7a138d5d59.js","n":1305},"cam-phys-a":{"f":"s/cam-phys-a.728abbce01.js","n":720},"edx-phys":{"f":"s/edx-phys.f05d30990a.js","n":1261},"edx-cs":{"f":"s/edx-cs.a35c8a1ce9.js","n":1306},"cig-chem":{"f":"s/cig-chem.9e4ebfe992.js","n":990},"edx-bio":{"f":"s/edx-bio.e401406b2a.js","n":991},"cam-bio-a":{"f":"s/cam-bio-a.aec9549bd3.js","n":360},"cig-bio":{"f":"s/cig-bio.4592f59c2f.js","n":900},"cig-cs":{"f":"s/cig-cs.f03da403b3.js","n":450},"cam-bio":{"f":"s/cam-bio.d410d0290e.js","n":495},"cam-math-as":{"f":"s/cam-math-as.04b35caa19.js","n":315},"cam-math-a":{"f":"s/cam-math-a.02d5ef3a1e.js","n":405},"cam-chem-as":{"f":"s/cam-chem-as.e0b3d5908e.js","n":810}};window.__MKF="s/maktab.b82f7f1224.js"</script>
+<script>window.__DATA={};window.__SVM={"edx-math":{"f":"s/edx-math.7935a5bb82.js","n":2252},"cam-phys-as":{"f":"s/cam-phys-as.5037d60f0f.js","n":675},"cig-math":{"f":"s/cig-math.cae4b0ad57.js","n":990},"cam-cs-a":{"f":"s/cam-cs-a.ef16a9e906.js","n":361},"cam-chem-a":{"f":"s/cam-chem-a.cc29f6a172.js","n":540},"cig-phys":{"f":"s/cig-phys.dfcc55ef80.js","n":1125},"cam-cs-as":{"f":"s/cam-cs-as.da8c956df8.js","n":583},"edx-chem":{"f":"s/edx-chem.7a138d5d59.js","n":1305},"cam-phys-a":{"f":"s/cam-phys-a.728abbce01.js","n":720},"edx-phys":{"f":"s/edx-phys.f05d30990a.js","n":1261},"edx-cs":{"f":"s/edx-cs.a35c8a1ce9.js","n":1306},"cig-chem":{"f":"s/cig-chem.9e4ebfe992.js","n":990},"edx-bio":{"f":"s/edx-bio.e401406b2a.js","n":991},"cam-bio-a":{"f":"s/cam-bio-a.aec9549bd3.js","n":360},"cig-bio":{"f":"s/cig-bio.4592f59c2f.js","n":900},"cig-cs":{"f":"s/cig-cs.f03da403b3.js","n":450},"cam-bio":{"f":"s/cam-bio.d410d0290e.js","n":495},"cam-math-as":{"f":"s/cam-math-as.04b35caa19.js","n":315},"cam-math-a":{"f":"s/cam-math-a.02d5ef3a1e.js","n":405},"cam-chem-as":{"f":"s/cam-chem-as.e0b3d5908e.js","n":810}};window.__MKF="s/maktab.11791d414d.js"</script>
 <script>
 {
 const LEVELS=[['igcse','IGCSE · Pearson Edexcel'],['cigcse','IGCSE · Cambridge'],['as','AS Level · Cambridge'],['al','A Level · Cambridge']];
@@ -1737,7 +1737,8 @@ const mkOpts=()=>MAKTAB.map(m=>`<option value="${esc(m.id)}">${esc(m.nom)}</opti
 const sinfOpts=(first,m='pm')=>'<option value="">'+first+'</option>'+mkOf(m).sinflar.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');
 /* Boshqa maktablar (umumta'lim, ixtisoslashtirilgan, internat, litsey, ijod, xususiy): ro'yxat s/maktab.<xesh>.js faylida
    (manba: maktablar.json), faqat kerak bo'lganda yuklanadi. id: "<hudud>_<tuman>_<kalit>", masalan nm_chust_12 = Chust tumani 12-maktab.
-   Prezident maktablari eski id'lari bilan qoladi (pm, an, ...). */
+   Prezident maktablari eski id'lari bilan qoladi (pm, an, ...).
+   [kalit, nom, 0] = takroriy yozuv: tanlovda ko'rsatilmaydi, lekin uni avval tanlaganlarning id'si va nomi ishlayveradi. */
 const OMK_RX=/^[a-z]{2}_[a-z0-9]+_[a-z0-9]+$/;
 const mkOk=id=>!!MK[id]||OMK_RX.test(id||'');
 const GRADES=[5,6,7,8,9,10,11],HARF=['A','B','C','D','E','F','G','H','I','J','K','V','Z'];
@@ -1750,7 +1751,7 @@ function omkSet(R){
         if(typeof e==='number'){id=rc+'_'+dc+'_'+e;nm=e+'-maktab'}
         else if(typeof e==='string'){id=e.slice(1);nm=(MK[id]||{}).nom||'Prezident maktabi'}
         else{id=rc+'_'+dc+'_'+e[0];nm=e[1]}
-        dist.s.push({id,nm});if(!MK[id])o.by[id]=/^\d/.test(nm)?dn+' '+nm:nm+' ('+dn+')'});
+        if(!(Array.isArray(e)&&e[2]===0))dist.s.push({id,nm});if(!MK[id])o.by[id]=/^\d/.test(nm)?dn+' '+nm:nm+' ('+dn+')'});
       reg.d.push(dist)});
     o.R.push(reg)});
   OMK=o;
