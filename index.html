@@ -805,8 +805,8 @@ body.out .wfeat{display:flex}
     </form>
     <div id="pBox">
       <h2>Maktabingiz va sinfingizni tanlang</h2>
-      <p class="note">Avval viloyatingizni, keyin Prezident maktabingiz va sinfingizni tanlang. Natijalar va reyting maktab va sinflar bo'yicha ham ko'rsatiladi. Buni bir marta tanlaysiz.</p>
-      <div class="mkRow" hidden><label for="pVil">Viloyat</label><select id="pVil"></select><label for="pMk">Maktab</label><select id="pMk"></select></div><label for="pSinf">Sinf</label><select id="pSinf"></select>
+      <p class="note">Viloyatingiz, tumaningiz (shahringiz), maktabingiz va sinfingizni tanlang. Prezident maktabi o'quvchilari tuman o'rniga «Prezident maktabi»ni tanlashi mumkin. Natijalar va reyting maktab va sinflar bo'yicha ham ko'rsatiladi. Buni bir marta tanlaysiz.</p>
+      <div class="mkRow" hidden><label for="pVil">Viloyat</label><select id="pVil"></select><label for="pTum">Tuman yoki shahar</label><select id="pTum"></select><label for="pMk">Maktab</label><select id="pMk"></select><div id="pNoRow" hidden><label for="pNo">Maktab raqami</label><input id="pNo" type="number" inputmode="numeric" min="1" max="999" placeholder="Masalan, 12"></div></div><label for="pSinf">Sinf</label><select id="pSinf"></select><div id="pHarfRow" hidden><label for="pHarf">Sinf harfi</label><select id="pHarf"></select></div>
       <div class="row" style="justify-content:flex-start"><button class="btn" id="pGo" type="button">Davom etish</button></div>
       <div class="err" id="pErr" role="alert"></div>
     </div>
@@ -1105,7 +1105,7 @@ body.out .wfeat{display:flex}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
-<script>window.__DATA={};window.__SVM={"edx-math":{"f":"s/edx-math.7935a5bb82.js","n":2252},"cam-phys-as":{"f":"s/cam-phys-as.5037d60f0f.js","n":675},"cig-math":{"f":"s/cig-math.cae4b0ad57.js","n":990},"cam-cs-a":{"f":"s/cam-cs-a.ef16a9e906.js","n":361},"cam-chem-a":{"f":"s/cam-chem-a.cc29f6a172.js","n":540},"cig-phys":{"f":"s/cig-phys.dfcc55ef80.js","n":1125},"cam-cs-as":{"f":"s/cam-cs-as.da8c956df8.js","n":583},"edx-chem":{"f":"s/edx-chem.7a138d5d59.js","n":1305},"cam-phys-a":{"f":"s/cam-phys-a.728abbce01.js","n":720},"edx-phys":{"f":"s/edx-phys.f05d30990a.js","n":1261},"edx-cs":{"f":"s/edx-cs.a35c8a1ce9.js","n":1306},"cig-chem":{"f":"s/cig-chem.9e4ebfe992.js","n":990},"edx-bio":{"f":"s/edx-bio.e401406b2a.js","n":991},"cam-bio-a":{"f":"s/cam-bio-a.aec9549bd3.js","n":360},"cig-bio":{"f":"s/cig-bio.4592f59c2f.js","n":900},"cig-cs":{"f":"s/cig-cs.f03da403b3.js","n":450},"cam-bio":{"f":"s/cam-bio.d410d0290e.js","n":495},"cam-math-as":{"f":"s/cam-math-as.04b35caa19.js","n":315},"cam-math-a":{"f":"s/cam-math-a.02d5ef3a1e.js","n":405},"cam-chem-as":{"f":"s/cam-chem-as.e0b3d5908e.js","n":810}}</script>
+<script>window.__DATA={};window.__SVM={"edx-math":{"f":"s/edx-math.7935a5bb82.js","n":2252},"cam-phys-as":{"f":"s/cam-phys-as.5037d60f0f.js","n":675},"cig-math":{"f":"s/cig-math.cae4b0ad57.js","n":990},"cam-cs-a":{"f":"s/cam-cs-a.ef16a9e906.js","n":361},"cam-chem-a":{"f":"s/cam-chem-a.cc29f6a172.js","n":540},"cig-phys":{"f":"s/cig-phys.dfcc55ef80.js","n":1125},"cam-cs-as":{"f":"s/cam-cs-as.da8c956df8.js","n":583},"edx-chem":{"f":"s/edx-chem.7a138d5d59.js","n":1305},"cam-phys-a":{"f":"s/cam-phys-a.728abbce01.js","n":720},"edx-phys":{"f":"s/edx-phys.f05d30990a.js","n":1261},"edx-cs":{"f":"s/edx-cs.a35c8a1ce9.js","n":1306},"cig-chem":{"f":"s/cig-chem.9e4ebfe992.js","n":990},"edx-bio":{"f":"s/edx-bio.e401406b2a.js","n":991},"cam-bio-a":{"f":"s/cam-bio-a.aec9549bd3.js","n":360},"cig-bio":{"f":"s/cig-bio.4592f59c2f.js","n":900},"cig-cs":{"f":"s/cig-cs.f03da403b3.js","n":450},"cam-bio":{"f":"s/cam-bio.d410d0290e.js","n":495},"cam-math-as":{"f":"s/cam-math-as.04b35caa19.js","n":315},"cam-math-a":{"f":"s/cam-math-a.02d5ef3a1e.js","n":405},"cam-chem-as":{"f":"s/cam-chem-as.e0b3d5908e.js","n":810}};window.__MKF="s/maktab.b82f7f1224.js"</script>
 <script>
 {
 const LEVELS=[['igcse','IGCSE · Pearson Edexcel'],['cigcse','IGCSE · Cambridge'],['as','AS Level · Cambridge'],['al','A Level · Cambridge']];
@@ -1183,7 +1183,7 @@ async function fbLoad(){$('fbAL').innerHTML='<p class="empty">Yuklanmoqda…</p>
 function fbDraw(){const t=$('fbAT').value,L=FB.filter(x=>!t||x.tur===t),bs=FB.filter(x=>x.baho>0);
   $('fbAS').innerHTML=`<span><b>${FB.length}</b> ta fikr</span>`+(bs.length?`<span>O'rtacha baho: <b>${(bs.reduce((a,x)=>a+x.baho,0)/bs.length).toFixed(1)}</b> / 5</span>`:'');
   $('fbAL').innerHTML=L.length?L.map(x=>{const d=x.vaqt&&x.vaqt.toDate?x.vaqt.toDate():null;
-    return `<div class="fbi"><div class="fbm"><b>${esc(FBT[x.tur]||x.tur||'')}</b>${x.baho?`<span title="${x.baho}/5">${FBE[x.baho]||''}</span>`:''}<span>${esc(x.ism||'—')}${x.sinf?' · '+esc(sk(x.sinf)):''}${x.maktab&&multi()?' · '+esc(mkOf(x.maktab).nom):''}</span><span class="nt">${esc(x.email||'')}</span><span>${d?esc(d.toLocaleString('uz-UZ',{dateStyle:'short',timeStyle:'short'})):''}</span><button class="btn g s" type="button" data-fbd="${esc(x.id)}">O'chirish</button></div><p>${esc(x.matn||'')}</p></div>`}).join(''):'<p class="empty">Hozircha fikr yo\'q.</p>'}
+    return `<div class="fbi"><div class="fbm"><b>${esc(FBT[x.tur]||x.tur||'')}</b>${x.baho?`<span title="${x.baho}/5">${FBE[x.baho]||''}</span>`:''}<span>${esc(x.ism||'—')}${x.sinf?' · '+esc(sk(x.sinf)):''}${x.maktab&&multi()?' · '+esc(mkName(x.maktab)):''}</span><span class="nt">${esc(x.email||'')}</span><span>${d?esc(d.toLocaleString('uz-UZ',{dateStyle:'short',timeStyle:'short'})):''}</span><button class="btn g s" type="button" data-fbd="${esc(x.id)}">O'chirish</button></div><p>${esc(x.matn||'')}</p></div>`}).join(''):'<p class="empty">Hozircha fikr yo\'q.</p>'}
 $('fbAT').addEventListener('change',fbDraw);$('fbAR').addEventListener('click',fbLoad);
 $('fbAL').addEventListener('click',async e=>{const b=e.target.closest('[data-fbd]');if(!b||!confirm("Bu fikr o'chirilsinmi?"))return;
   try{await db.collection('fikrlar').doc(b.dataset.fbd).delete();FB=FB.filter(x=>x.id!==b.dataset.fbd);fbDraw()}catch(err){toast("O'chirib bo'lmadi. "+esc(errMsg(err)))}});
@@ -1727,14 +1727,57 @@ let vaz={},VZ=[],hisTok='',mkD=0,TU=[],THW=[],MKC=null,sinD=0,sinW='',SINC=null,
 let me=null,ism='',newName='',tmr=null,amode='in',TR=[],sinf='',newSinf='',maktab='pm',newMk='';
 const SINF=["8.01. Ahmad Al-Farg'oniy","8.02. Ahmad Al-Farg'oniy",'9.01. Abu Rayhon Beruniy','9.02. Abu Rayhon Beruniy','10.01. Abu Nasr Farobiy','10.02. Abu Nasr Farobiy','11.01. Alisher Navoiy','11.02. Alisher Navoiy'];
 /* Maktablar: yangi maktab qo'shish uchun shu ro'yxatga {id,nom,sinflar} qo'shiladi (id: faqat lotin harf/raqam) */
-/* O'zbekistondagi 14 ta Prezident maktabi (Toshkent viloyatida ikkita: Toshkent va Nurafshon), sinflar hammasida bir xil */
-const VIL=[["qr", "Qoraqalpog'iston Respublikasi", "Nukus", "Republic of Karakalpakstan", "Nukus"], ["an", "Andijon viloyati", "Andijon", "Andijan region", "Andijan"], ["bx", "Buxoro viloyati", "Buxoro", "Bukhara region", "Bukhara"], ["jz", "Jizzax viloyati", "Jizzax", "Jizzakh region", "Jizzakh"], ["qa", "Qashqadaryo viloyati", "Qarshi", "Kashkadarya region", "Karshi"], ["nv", "Navoiy viloyati", "Navoiy", "Navoi region", "Navoi"], ["pm", "Namangan viloyati", "Namangan", "Namangan region", "Namangan"], ["sm", "Samarqand viloyati", "Samarqand", "Samarkand region", "Samarkand"], ["sx", "Surxondaryo viloyati", "Termiz", "Surkhandarya region", "Termez"], ["sr", "Sirdaryo viloyati", "Guliston", "Syrdarya region", "Gulistan"], ["ts", "Toshkent viloyati", "Toshkent", "Tashkent region", "Tashkent"], ["tv", "Toshkent viloyati", "Nurafshon", "Tashkent region", "Nurafshon"], ["fr", "Farg'ona viloyati", "Farg'ona", "Fergana region", "Fergana"], ["xr", "Xorazm viloyati", "Xiva", "Khorezm region", "Khiva"]];
+/* O'zbekistondagi 14 ta Prezident maktabi (Toshkent shahri va Toshkent viloyati: Nurafshon), sinflar hammasida bir xil */
+const VIL=[["qr", "Qoraqalpog'iston Respublikasi", "Nukus", "Republic of Karakalpakstan", "Nukus"], ["an", "Andijon viloyati", "Andijon", "Andijan region", "Andijan"], ["bx", "Buxoro viloyati", "Buxoro", "Bukhara region", "Bukhara"], ["jz", "Jizzax viloyati", "Jizzax", "Jizzakh region", "Jizzakh"], ["qa", "Qashqadaryo viloyati", "Qarshi", "Kashkadarya region", "Karshi"], ["nv", "Navoiy viloyati", "Navoiy", "Navoi region", "Navoi"], ["pm", "Namangan viloyati", "Namangan", "Namangan region", "Namangan"], ["sm", "Samarqand viloyati", "Samarqand", "Samarkand region", "Samarkand"], ["sx", "Surxondaryo viloyati", "Termiz", "Surkhandarya region", "Termez"], ["sr", "Sirdaryo viloyati", "Guliston", "Syrdarya region", "Gulistan"], ["ts", "Toshkent shahri", "Toshkent", "Tashkent city", "Tashkent"], ["tv", "Toshkent viloyati", "Nurafshon", "Tashkent region", "Nurafshon"], ["fr", "Farg'ona viloyati", "Farg'ona", "Fergana region", "Fergana"], ["xr", "Xorazm viloyati", "Xiva", "Khorezm region", "Khiva"]];
 const MAKTAB=VIL.map(([id,v,q])=>({id,vil:v,nom:q+' shahridagi Prezident maktabi',sinflar:SINF}));
 const MK=Object.fromEntries(MAKTAB.map(m=>[m.id,m]));
 const multi=()=>MAKTAB.length>1;
 const mkOf=id=>MK[id]||MK.pm;
 const mkOpts=()=>MAKTAB.map(m=>`<option value="${esc(m.id)}">${esc(m.nom)}</option>`).join('');
 const sinfOpts=(first,m='pm')=>'<option value="">'+first+'</option>'+mkOf(m).sinflar.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');
+/* Boshqa maktablar (umumta'lim, ixtisoslashtirilgan, internat, litsey, ijod, xususiy): ro'yxat s/maktab.<xesh>.js faylida
+   (manba: maktablar.json), faqat kerak bo'lganda yuklanadi. id: "<hudud>_<tuman>_<kalit>", masalan nm_chust_12 = Chust tumani 12-maktab.
+   Prezident maktablari eski id'lari bilan qoladi (pm, an, ...). */
+const OMK_RX=/^[a-z]{2}_[a-z0-9]+_[a-z0-9]+$/;
+const mkOk=id=>!!MK[id]||OMK_RX.test(id||'');
+const GRADES=[5,6,7,8,9,10,11],HARF=['A','B','C','D','E','F','G','H','I','J','K','V','Z'];
+let OMK=null,omkP=null;
+function omkSet(R){
+  const o={R:[],by:{},dn:{}};
+  R.forEach(([rc,rn,ps,ds])=>{const reg={c:rc,n:rn,ps,d:[]};
+    ds.forEach(([dc,dn,es])=>{const dist={c:dc,n:dn,s:[]};o.dn[rc+'_'+dc]=dn;
+      es.forEach(e=>{let id,nm;
+        if(typeof e==='number'){id=rc+'_'+dc+'_'+e;nm=e+'-maktab'}
+        else if(typeof e==='string'){id=e.slice(1);nm=(MK[id]||{}).nom||'Prezident maktabi'}
+        else{id=rc+'_'+dc+'_'+e[0];nm=e[1]}
+        dist.s.push({id,nm});if(!MK[id])o.by[id]=/^\d/.test(nm)?dn+' '+nm:nm+' ('+dn+')'});
+      reg.d.push(dist)});
+    o.R.push(reg)});
+  OMK=o;
+}
+function loadOMK(){
+  if(OMK)return Promise.resolve(OMK);if(omkP)return omkP;
+  omkP=new Promise((ok,no)=>{
+    window.__MK=R=>{try{omkSet(R);ok(OMK);omkDone()}catch(e){no(e)}};
+    const s=document.createElement('script');s.src=window.__MKF||'s/maktab.js';
+    s.onerror=()=>{omkP=null;s.remove();no(new Error('maktablar'))};document.head.appendChild(s)});
+  return omkP;
+}
+/* maktab nomi: Prezident maktabi, ro'yxatdagi maktab, shu qurilmada saqlangan nom yoki id'dagi raqamdan */
+function mkName(id){
+  id=id||'pm';if(MK[id])return MK[id].nom;
+  if(OMK&&OMK.by[id])return OMK.by[id];
+  try{const v=localStorage.getItem('mkN_'+id);if(v)return v}catch(e){}
+  const a=String(id).split('_'),k=a[2]||'',n=k.match(/^[in]?(\d+)$/),dn=OMK&&OMK.dn[a[0]+'_'+a[1]];
+  return n?(dn?dn+' ':'')+n[1]+'-maktab'+(k[0]==='i'?' (ixtisoslashtirilgan)':k[0]==='n'?'-internat':''):'Maktab';
+}
+/* nomli maktab (kaliti x...) o'z yozuvida qoladi: alifbo almashtirilganda "SCHOOL" buzilmasin */
+const mkH=id=>{const n=esc(mkName(id));return /_x[a-z0-9]+$/.test(id||'')?'<span class="nt">'+n+'</span>':n};
+function showUName(){$('uName').innerHTML=esc(ism||'')+(sinf?' · '+esc(sinf):'')+(multi()?' · '+mkH(maktab):'')}
+function omkDone(){
+  if(me&&!isT(me)&&!MK[maktab]&&sinf){try{localStorage.setItem('mkN_'+maktab,mkName(maktab))}catch(e){}showUName();const v=$('rSinf').value;rOpts();$('rSinf').value=v}
+  drawMk();
+}
 /* reyting maydoni uchun sinf kodi: Prezident maktabi uchun eski "901" ko'rinishi saqlanadi */
 const csc=(m,s)=>!s?'':(m||'pm')==='pm'?scode(s):m+'_'+String(sk(s)).toLowerCase().replace(/[^a-z0-9]/g,'');
 const sk=s=>{s=String(s||'');const m=s.match(/^\d+(\.\d+| BLUE| GREEN)/);return m?m[0]:s.split(' ')[0]};
@@ -1898,7 +1941,8 @@ function drawRank(){
 $('rTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.r){rper=b.dataset.r;drawRank();loadRank()}});
 function rOpts(){
   const cl=m=>m.sinflar.map(s=>`<option value="${esc(csc(m.id,s))}">${esc(s)}</option>`).join('');
-  $('rSinf').innerHTML=multi()?'<option value="">Barcha maktablar</option>'+MAKTAB.map(m=>`<optgroup label="${esc(m.nom)}"><option value="m_${esc(m.id)}">Butun maktab</option>${cl(m)}</optgroup>`).join(''):'<option value="">Barcha sinflar</option>'+cl(MAKTAB[0]);
+  const own=me&&!isT(me)&&!MK[maktab]?`<optgroup label="${esc(mkName(maktab))}"><option value="m_${esc(maktab)}">Butun maktab</option>${sinf?`<option value="${esc(csc(maktab,sinf))}">${esc(sinf)}</option>`:''}</optgroup>`:'';
+  $('rSinf').innerHTML=multi()?'<option value="">Barcha maktablar</option>'+own+MAKTAB.map(m=>`<optgroup label="${esc(m.nom)}"><option value="m_${esc(m.id)}">Butun maktab</option>${cl(m)}</optgroup>`).join(''):'<option value="">Barcha sinflar</option>'+cl(MAKTAB[0]);
 }
 rOpts();$('rSinf').addEventListener('change',()=>loadRank());
 $('rRe').addEventListener('click',()=>loadRank(true));
@@ -2108,7 +2152,7 @@ async function startApp(u){
     prog=jp(d.prog,{});custom=jp(d.custom,[]);if(!Array.isArray(custom))custom=[];
     custom.forEach(q=>{if(!q.c||!COURSES[q.c])q.c='cam-bio'});
     ism=d.ism||newName||u.displayName||'';
-    sinf=d.sinf||newSinf||'';maktab=d.maktab||newMk||'pm';if(!MK[maktab])maktab='pm';exh=jp(d.imtihon,[]);if(!Array.isArray(exh))exh=[];
+    sinf=d.sinf||newSinf||'';maktab=d.maktab||newMk||'pm';if(!mkOk(maktab))maktab='pm';exh=jp(d.imtihon,[]);if(!Array.isArray(exh))exh=[];
     nish=jp(d.nishon,{});sinW=typeof d.sinW==='string'?d.sinW:'';duw=jp(d.duw,[]);if(!Array.isArray(duw))duw=[];vaz=jp(d.vaz,{});if(Array.isArray(vaz))vaz={};hisTok=typeof d.hisobot==='string'&&/^[a-z0-9]{16,40}$/.test(d.hisobot)?d.hisobot:'';if(Array.isArray(nish))nish={};
     bugun=jp(d.bugun,{d:'',ids:[]});if(!Array.isArray(bugun.ids))bugun={d:'',ids:[]};
     const r=await db.collection('reyting').doc(u.uid).get();ball=normBall(r.exists?r.data():null);
@@ -2123,23 +2167,41 @@ async function startApp(u){
     me=null;await auth.signOut();
     $('aErr').textContent="Ma'lumotlarni yuklab bo'lmadi. "+errMsg(err);return;
   }
-  $('uName').textContent=(ism||'')+(sinf?' · '+sinf:'')+(multi()?' · '+mkOf(maktab).nom:'');$('uAv').textContent=((ism||'?').trim()[0]||'?').toUpperCase();
-  if(multi())$('rSinf').value='m_'+maktab;
+  showUName();if(!MK[maktab])loadOMK().catch(()=>{});$('uAv').textContent=((ism||'?').trim()[0]||'?').toUpperCase();
+  if(multi()){rOpts();$('rSinf').value='m_'+maktab}
   document.body.className='';
   chips();stats();mine();next();showBall();loadRank();loadHw();loadDu();
 }
 function pickSinf(){
   return new Promise(res=>{
-    const vils=[...new Set(MAKTAB.map(m=>m.vil))];
-    const fillMk=()=>{const v=$('pVil').value,L=MAKTAB.filter(m=>m.vil===v);
-      $('pMk').innerHTML=v?L.map(m=>`<option value="${esc(m.id)}">${esc(m.nom)}</option>`).join(''):'<option value="">Avval viloyatni tanlang</option>';$('pMk').disabled=!v;
-      $('pSinf').innerHTML=v?sinfOpts('Sinfni tanlang',$('pMk').value):'<option value="">Sinfni tanlang</option>';$('pSinf').disabled=!v};
-    $('pVil').innerHTML='<option value="">Viloyatni tanlang</option>'+vils.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
-    $('pVil').value='';fillMk();$('pErr').textContent='';document.body.className='out pick';
-    $('pVil').onchange=fillMk;
-    $('pMk').onchange=()=>{$('pSinf').innerHTML=sinfOpts('Sinfni tanlang',$('pMk').value)};
-    $('pGo').onclick=()=>{if(!$('pVil').value||!$('pMk').value){$('pErr').textContent='Viloyatingiz va maktabingizni tanlang.';return}
-      const v=$('pSinf').value;if(!v){$('pErr').textContent='Sinfingizni tanlang.';return}document.body.className='out wait';res({s:v,m:$('pMk').value})};
+    const V=$('pVil'),T=$('pTum'),M=$('pMk'),S=$('pSinf'),H=$('pHarf'),N=$('pNo');
+    const op=(v,t,nt)=>`<option value="${esc(v)}"${nt?' class="nt"':''}>${esc(t)}</option>`;
+    const reg=()=>OMK&&OMK.R.find(r=>r.c===V.value);
+    const dist=()=>{const r=reg();return r&&r.d.find(d=>d.c===T.value)};
+    const fillS=()=>{const m=M.value,ps=!!MK[m];
+      $('pNoRow').hidden=m!=='?';$('pHarfRow').hidden=!m||ps;
+      if(!m){S.innerHTML=op('','Sinfni tanlang');S.disabled=true;return}
+      S.disabled=false;S.innerHTML=ps?sinfOpts('Sinfni tanlang',m):op('','Sinfni tanlang')+GRADES.map(g=>op(g,g+'-sinf')).join('');
+      H.innerHTML=op('','Harfni tanlang')+HARF.map(h=>op(h,h,1)).join('')+op('-','Harfsiz')};
+    const fillM=()=>{const r=reg(),t=T.value;let L=[];
+      if(r&&t==='@')L=[{id:r.ps,nm:mkName(r.ps)}];else{const d=dist();if(d)L=d.s}
+      M.innerHTML=!t?op('','Avval tumanni tanlang'):(t==='@'?'':op('','Maktabni tanlang'))+L.map(s=>op(s.id,s.nm,!MK[s.id]&&!/^\d/.test(s.nm))).join('')+(t==='@'?'':op('?',"Maktabim ro'yxatda yo'q"));
+      M.disabled=!t;fillS()};
+    const fillT=()=>{const r=reg();
+      T.innerHTML=!r?op('','Avval viloyatni tanlang'):op('','Tuman yoki shaharni tanlang')+op('@','Prezident maktabi')+r.d.map(d=>op(d.c,d.n)).join('');
+      T.disabled=!r;fillM()};
+    const start=()=>{$('pErr').textContent='';V.innerHTML=op('','Viloyatni tanlang')+OMK.R.map(r=>op(r.c,r.n)).join('');V.disabled=false;V.value='';fillT()};
+    V.innerHTML=op('','Yuklanmoqda…');[V,T,M,S].forEach(x=>x.disabled=true);T.innerHTML=M.innerHTML='';S.innerHTML=op('','Sinfni tanlang');
+    $('pHarfRow').hidden=$('pNoRow').hidden=true;N.value='';$('pErr').textContent='';document.body.className='out pick';
+    const go=()=>loadOMK().then(start).catch(()=>{$('pErr').innerHTML="Maktablar ro'yxatini yuklab bo'lmadi. Internetni tekshiring. <button class=\"lnk\" type=\"button\" id=\"pRe\">Qayta urinish</button>";$('pRe').onclick=go});
+    go();V.onchange=fillT;T.onchange=fillM;M.onchange=fillS;
+    $('pGo').onclick=()=>{
+      const r=reg(),d=dist();let m=M.value,nm=mkName(m);
+      if(!r||!T.value||!m){$('pErr').textContent='Viloyat, tuman va maktabingizni tanlang.';return}
+      if(m==='?'){const n=parseInt(N.value,10);if(!d||!(n>=1&&n<=999)){$('pErr').textContent='Maktabingiz raqamini yozing.';return}m=r.c+'_'+d.c+'_'+n;nm=OMK.by[m]||d.n+' '+n+'-maktab'}
+      const g=S.value;if(!g){$('pErr').textContent='Sinfingizni tanlang.';return}
+      let s=g;if(!MK[m]){const h=H.value;if(!h){$('pErr').textContent='Sinfingiz harfini tanlang.';return}s=g+'-'+(h==='-'?'sinf':h);try{localStorage.setItem('mkN_'+m,nm)}catch(e){}}
+      document.body.className='out wait';res({s,m})};
   });
 }
 document.querySelectorAll('.mkRow').forEach(r=>r.hidden=!multi());
@@ -2190,7 +2252,7 @@ function drawT(){
   $('tSum').innerHTML=`<span><b>${n}</b> ro'yxatdan o'tgan</span><span><b>${act}</b> test ishlagan</span><span><b>${new Set(rows.map(r=>r.email)).size}</b> o'quvchi ko'rsatilmoqda</span>${rows.length>new Set(rows.map(r=>r.email)).size?`<span><b>${rows.length}</b> kurs natijasi <small>(bir o'quvchi bir nechta kursda ishlagan bo'lsa, har biri alohida qator)</small></span>`:''}`;
   const pc=v=>`<span class="pct ${v>=80?'hi':v>=50?'mid':'lo'}">${v}%</span>`;
   const dt=t=>t?esc(t.toLocaleString('uz-UZ',{dateStyle:'short',timeStyle:'short'})):'—';
-  $('tBody').innerHTML=rows.length?rows.map(r=>`<tr><td><b>${esc(r.ism||'—')}</b>${r.sinf?`<small>${esc(sk(r.sinf))}${multi()?' · '+esc(mkOf(r.maktab).nom):''}</small>`:''}<br><small class="nt">${esc(r.email)}</small></td>${r.none?'<td colspan="4"><small>Hali test ishlamagan</small></td>':`<td>${esc(r.fan)}<br><small>${esc(r.daraja)} · <span class="nt">${esc(r.kurs)}</span></small></td><td class="n">${r.ishlangan} / ${r.jami}</td><td class="n">${pc(r.foiz)}<br><small>${r.togri} / ${r.urinish} javob</small></td><td class="n">${pc(r.ozlFoiz)}<br><small>${r.ozl} savol</small></td>`}<td>${dt(r.t)}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">Hech narsa topilmadi.</td></tr>';
+  $('tBody').innerHTML=rows.length?rows.map(r=>`<tr><td><b>${esc(r.ism||'—')}</b>${r.sinf?`<small>${esc(sk(r.sinf))}${multi()?' · '+esc(mkName(r.maktab)):''}</small>`:''}<br><small class="nt">${esc(r.email)}</small></td>${r.none?'<td colspan="4"><small>Hali test ishlamagan</small></td>':`<td>${esc(r.fan)}<br><small>${esc(r.daraja)} · <span class="nt">${esc(r.kurs)}</span></small></td><td class="n">${r.ishlangan} / ${r.jami}</td><td class="n">${pc(r.foiz)}<br><small>${r.togri} / ${r.urinish} javob</small></td><td class="n">${pc(r.ozlFoiz)}<br><small>${r.ozl} savol</small></td>`}<td>${dt(r.t)}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">Hech narsa topilmadi.</td></tr>';
 }
 $('tFan').addEventListener('change',()=>{drawT();drawAn()});
 $('tSinf').addEventListener('change',loadT);
@@ -2199,7 +2261,7 @@ $('tRe').addEventListener('click',loadT);
 $('tCsv').addEventListener('click',()=>{
   const h=["O'quvchi","Sinf","Email","Fan","Daraja","Kurs","Ishlangan savol","Jami savol","To'g'ri javob","Urinish","To'g'ri %","O'zlashtirildi %","Oxirgi faollik"];
   if(multi())h.splice(1,0,'Maktab');
-  const FF=tFans(me),rows=[h].concat(TR.filter(r=>!r.none&&(!FF||FF.includes(r.fan))).map(r=>[r.ism].concat(multi()?[mkOf(r.maktab).nom]:[],[r.sinf,r.email,r.fan,r.daraja,r.kurs,r.ishlangan,r.jami,r.togri,r.urinish,r.foiz,r.ozlFoiz,r.t?r.t.toLocaleString('uz-UZ'):''])));
+  const FF=tFans(me),rows=[h].concat(TR.filter(r=>!r.none&&(!FF||FF.includes(r.fan))).map(r=>[r.ism].concat(multi()?[mkName(r.maktab)]:[],[r.sinf,r.email,r.fan,r.daraja,r.kurs,r.ishlangan,r.jami,r.togri,r.urinish,r.foiz,r.ozlFoiz,r.t?r.t.toLocaleString('uz-UZ'):''])));
   const csv=rows.map(a=>a.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='natijalar.csv';a.click();
 });
@@ -2247,7 +2309,7 @@ function repSnap(ts){
   BANK.concat(custom).forEach(q=>{const g=prog[q.id];if(!g||!g.s||!COURSES[q.c])return;const k=q.c+'|'+q.t,o=A[k]||(A[k]={c:q.c,t:q.t,ur:0,w:0});o.ur+=g.s;o.w+=g.w||0});
   const zaif=Object.values(A).filter(o=>o.ur>=3&&o.w>0).map(o=>({m:COURSES[o.c].topics[o.t]||'',kurs:COURSES[o.c].name,p:Math.round(Math.max(0,o.ur-o.w)/o.ur*100)})).sort((a,b)=>a.p-b.p).slice(0,5);
   const vz=Object.values(vaz).filter(v=>!v.ch).sort((a,b)=>b.d-a.d).slice(0,5).map(v=>({r:v.r,n:v.n,d:v.d,kurs:(COURSES[v.c]||{}).name||''}));
-  return {uid:me.uid,ism:ism||'',sinf,maktab:mkOf(maktab).nom,kunlar,streak:streak(),ishlangan:Object.values(prog).filter(g=>g&&g.s).length,nishon:Object.keys(nish).length,
+  return {uid:me.uid,ism:ism||'',sinf,maktab:mkName(maktab),kunlar,streak:streak(),ishlangan:Object.values(prog).filter(g=>g&&g.s).length,nishon:Object.keys(nish).length,
     fanlar:Object.values(summary()).map(x=>({fan:x.fan,kurs:x.kurs,ishlangan:x.ishlangan,jami:x.jami,foiz:x.foiz,ozlFoiz:x.ozlFoiz})),zaif,
     imtihon:exh.slice(0,5).map(x=>({d:x.d,kurs:(COURSES[x.c]||{}).name||'',n:x.n,r:x.r,sec:x.sec,k:x.k||''})),vazifa:vz,yangilangan:ts};
 }
@@ -2287,14 +2349,23 @@ function drawRep(d){
 /* ---------- maktablar reytingi ---------- */
 async function loadMk(force){
   if(!multi())return;
-  try{if(!MKC||force){const qs=await db.collection('maktablar').get();MKC={};qs.forEach(d=>MKC[d.id]=d.data())}}catch(e){console.error('Maktablar reytingi',e);return}
+  const p=rper==='oy'?'oy':'hafta',k=curKey(p),key=p+'|'+k;
+  try{if(!MKC||MKC.key!==key||force){
+    const C=db.collection('maktablar'),qs=await C.orderBy(new firebase.firestore.FieldPath(p,k),'desc').limit(10).get(),top=[];
+    qs.forEach(d=>{const b=((d.data()[p]||{})[k])||0;if(b>0)top.push({id:d.id,b})});
+    let mine=null;
+    if(me&&!isT(me)&&!top.some(x=>x.id===maktab)){const s=await C.doc(maktab).get();mine={id:maktab,b:s.exists?(((s.data()[p]||{})[k])||0):0}}
+    MKC={key,top,mine}}}catch(e){console.error('Maktablar reytingi',e);return}
   drawMk();
 }
 function drawMk(){
-  if(!multi()||!MKC){$('mkR').innerHTML='';return}
-  const p=rper==='oy'?'oy':'hafta',k=curKey(p),L=MAKTAB.map(m=>({m,b:((MKC[m.id]||{})[p]||{})[k]||0})).filter(x=>x.b>0||(me&&!isT(me)&&x.m.id===maktab)).sort((a,b)=>b.b-a.b);
-  if(!L.length){$('mkR').innerHTML='';return}
-  $('mkR').innerHTML=`<div class="hist"><h3><span>Maktablar reytingi</span> · <span>${p==='oy'?'Shu oy':'Shu hafta'}</span></h3>${L.map((x,i)=>`<div class="hrow"><span>${i+1}. <b>${esc(x.m.nom)}</b></span><div><b>${x.b}</b> ball</div></div>`).join('')}</div>`;
+  const el=$('mkR');if(!multi()||!MKC){el.innerHTML='';return}
+  const p=rper==='oy'?'oy':'hafta',k=curKey(p);if(MKC.key!==p+'|'+k)return;
+  const L=MKC.top,my=me&&!isT(me)?maktab:'',all=L.concat(MKC.mine?[MKC.mine]:[]);
+  if(!all.length){el.innerHTML='';return}
+  if(!OMK&&all.some(x=>!MK[x.id]))loadOMK().catch(()=>{});
+  const you=' <small>(sizning maktabingiz)</small>';
+  el.innerHTML=`<div class="hist"><h3><span>Maktablar reytingi</span> · <span>${p==='oy'?'Shu oy':'Shu hafta'}</span></h3>${L.map((x,i)=>`<div class="hrow${x.id===my?' mine':''}"><span>${i+1}. <b>${mkH(x.id)}</b>${x.id===my?you:''}</span><div><b>${x.b}</b> ball</div></div>`).join('')}${MKC.mine?`<div class="hrow mine"><span>${L.length?'… ':''}<b>${mkH(MKC.mine.id)}</b>${you}</span><div><b>${MKC.mine.b}</b> ball</div></div>`:''}</div>`;
 }
 
 /* ---------- o'qituvchi: sinf tahlili ---------- */
@@ -2487,7 +2558,7 @@ function certMake(k){
   x.fillStyle='#1d2b2a';x.font='700 104px Literata, Georgia, serif';x.fillText(cn('SERTIFIKAT'),W/2,300);
   x.fillStyle='#55625f';x.font='32px Inter, Arial, sans-serif';x.fillText(cn('Ushbu sertifikat egasi'),W/2,385);
   x.fillStyle='#1d2b2a';x.font='700 76px Literata, Georgia, serif';x.fillText(ism||"O'quvchi",W/2,485);
-  x.fillStyle='#55625f';x.font='30px Inter, Arial, sans-serif';x.fillText([sinf,mkOf(maktab).nom].filter(Boolean).join(' · '),W/2,540);
+  x.fillStyle='#55625f';x.font='30px Inter, Arial, sans-serif';x.fillText([sinf,mkName(maktab)].filter(Boolean).join(' · '),W/2,540);
   x.font='32px Inter, Arial, sans-serif';x.fillText(cn(k==='c'?"quyidagi kursni muvaffaqiyatli o'zlashtirdi:":"quyidagi mavzuni muvaffaqiyatli o'zlashtirdi:"),W/2,635);
   x.fillStyle=ac;x.font='700 52px Inter, Arial, sans-serif';
   const words=String(nm).split(' ');let line='',y=720;
@@ -2514,7 +2585,7 @@ async function loadSin(force){
 }
 function drawSin(){
   const el=$('sinR');if(!el)return;if(!SINC){el.innerHTML='';return}
-  const wk=weekKey(),pw=prevKeys('hafta',1)[0],cls=mkOf(SINC.m).sinflar,row=(c,k)=>{const x=SINC.o[c]||{},b=(x.hafta||{})[k]||0,f=(x.faol||{})[k]||0;return{c,b,f,av:f?Math.round(b/f):0}};
+  const wk=weekKey(),pw=prevKeys('hafta',1)[0],cls=MK[SINC.m]?MK[SINC.m].sinflar:Object.keys(SINC.o).sort((a,b)=>a.localeCompare(b,'en',{numeric:true})),row=(c,k)=>{const x=SINC.o[c]||{},b=(x.hafta||{})[k]||0,f=(x.faol||{})[k]||0;return{c,b,f,av:f?Math.round(b/f):0}};
   const L=cls.map(c=>row(c,wk)).filter(x=>x.b>0).sort((a,b)=>b.av-a.av||b.b-a.b),P=cls.map(c=>row(c,pw)).filter(x=>x.av>0).sort((a,b)=>b.av-a.av)[0],my=me&&!isT(me)?sinf:'';
   el.innerHTML=`<div class="hist sinr"><h3>🏫 <span>Sinflar musobaqasi</span> · <span>Shu hafta</span></h3><p class="note" style="margin:0 0 6px">Sinfdagi faol o'quvchilarning o'rtacha bali bo'yicha. Har bir to'g'ri javobingiz sinfingizga ham ball qo'shadi.</p>${L.length?'':`<p class="note" style="margin:0">Bu hafta hali hech bir sinf ball to'plamadi.</p>`}${L.length?`<ol class="pod">${L.map((x,i)=>`<li class="${x.c===my?'me':''}"><span class="m m${i+1}">${i+1}</span><span class="nm"><span class="nt">${esc(sk(x.c))}</span> <small><span>${x.f} faol</span> · <span>jami ${x.b}</span></small></span><span class="pt"><b>${x.av}</b> <span>ball o'rtacha</span></span></li>`).join('')}</ol>`:''}${P?`<p class="note" style="margin:8px 0 0">🏆 <span>O'tgan hafta g'olibi:</span> <b class="nt">${esc(P.c)}</b> (${P.av})</p>`:''}</div>`;
 }
@@ -2807,8 +2878,9 @@ const DQ=[["Tasavvur bilimdan muhimroq.", "Imagination is more important than kn
 Object.assign(EN_EX,{"💡 Kun iqtibosi":"💡 Quote of the day"});DQ.forEach(([u,e,a,ae])=>{EN_EX[u]=e;if(ae!==a)EN_EX[a]=ae});
 let dqN=-1;function dqShow(){const n=Math.floor((Date.now()+5*36e5)/864e5);if(n===dqN)return;dqN=n;const q=DQ[(n*7)%DQ.length];$('dqT').textContent=q[0];$('dqA').textContent=q[2];$('dq').hidden=false}
 dqShow();document.addEventListener('visibilitychange',()=>{if(!document.hidden)dqShow()});
-Object.assign(EN_EX,{"Viloyat": "Region", "Viloyatni tanlang": "Choose your region", "Avval viloyatni tanlang": "Choose your region first", "Maktab": "School", "Maktabingiz va sinfingizni tanlang": "Choose your school and class", "Avval viloyatingizni, keyin Prezident maktabingiz va sinfingizni tanlang. Natijalar va reyting maktab va sinflar bo'yicha ham ko'rsatiladi. Buni bir marta tanlaysiz.": "First choose your region, then your Presidential School and class. Results and rankings are also shown by school and class. You choose this only once.", "Viloyatingiz va maktabingizni tanlang.": "Choose your region and school.", "O'zbekiston Prezident maktablari": "Presidential Schools of Uzbekistan", "Qoraqalpog'iston Respublikasi": "Republic of Karakalpakstan", "Andijon viloyati": "Andijan region", "Buxoro viloyati": "Bukhara region", "Jizzax viloyati": "Jizzakh region", "Qashqadaryo viloyati": "Kashkadarya region", "Navoiy viloyati": "Navoi region", "Namangan viloyati": "Namangan region", "Samarqand viloyati": "Samarkand region", "Surxondaryo viloyati": "Surkhandarya region", "Sirdaryo viloyati": "Syrdarya region", "Toshkent viloyati": "Tashkent region", "Farg'ona viloyati": "Fergana region", "Xorazm viloyati": "Khorezm region"});
+Object.assign(EN_EX,{"Viloyat": "Region", "Viloyatni tanlang": "Choose your region", "Avval viloyatni tanlang": "Choose your region first", "Maktab": "School", "Maktabingiz va sinfingizni tanlang": "Choose your school and class", "Viloyatingiz, tumaningiz (shahringiz), maktabingiz va sinfingizni tanlang. Prezident maktabi o'quvchilari tuman o'rniga «Prezident maktabi»ni tanlashi mumkin. Natijalar va reyting maktab va sinflar bo'yicha ham ko'rsatiladi. Buni bir marta tanlaysiz.": "Choose your region, district (city), school and class. Presidential School students can pick «Presidential School» instead of a district. Results and rankings are also shown by school and class. You choose this only once.", "Viloyatingiz va maktabingizni tanlang.": "Choose your region and school.", "O'zbekiston Prezident maktablari": "Presidential Schools of Uzbekistan", "Qoraqalpog'iston Respublikasi": "Republic of Karakalpakstan", "Andijon viloyati": "Andijan region", "Buxoro viloyati": "Bukhara region", "Jizzax viloyati": "Jizzakh region", "Qashqadaryo viloyati": "Kashkadarya region", "Navoiy viloyati": "Navoi region", "Namangan viloyati": "Namangan region", "Samarqand viloyati": "Samarkand region", "Surxondaryo viloyati": "Surkhandarya region", "Sirdaryo viloyati": "Syrdarya region", "Toshkent viloyati": "Tashkent region", "Farg'ona viloyati": "Fergana region", "Xorazm viloyati": "Khorezm region"});
 Object.assign(EN_EX,{"Barcha maktablar":"All schools"},{"Nukus shahridagi Prezident maktabi": "Presidential School in Nukus", "Andijon shahridagi Prezident maktabi": "Presidential School in Andijan", "Buxoro shahridagi Prezident maktabi": "Presidential School in Bukhara", "Jizzax shahridagi Prezident maktabi": "Presidential School in Jizzakh", "Qarshi shahridagi Prezident maktabi": "Presidential School in Karshi", "Navoiy shahridagi Prezident maktabi": "Presidential School in Navoi", "Namangan shahridagi Prezident maktabi": "Presidential School in Namangan", "Samarqand shahridagi Prezident maktabi": "Presidential School in Samarkand", "Termiz shahridagi Prezident maktabi": "Presidential School in Termez", "Guliston shahridagi Prezident maktabi": "Presidential School in Gulistan", "Toshkent shahridagi Prezident maktabi": "Presidential School in Tashkent", "Nurafshon shahridagi Prezident maktabi": "Presidential School in Nurafshon", "Farg'ona shahridagi Prezident maktabi": "Presidential School in Fergana", "Xiva shahridagi Prezident maktabi": "Presidential School in Khiva"});
+Object.assign(EN_EX,{"Toshkent shahri":"Tashkent city","Prezident maktabi":"Presidential School","Tuman yoki shahar":"District or city","Tuman yoki shaharni tanlang":"Choose a district or city","Avval tumanni tanlang":"Choose the district first","Maktabni tanlang":"Choose your school","Maktabim ro'yxatda yo'q":"My school is not on the list","Maktab raqami":"School number","Masalan, 12":"For example, 12","Sinf harfi":"Class letter","Harfni tanlang":"Choose the letter","Harfsiz":"No letter","Viloyat, tuman va maktabingizni tanlang.":"Choose your region, district and school.","Maktabingiz raqamini yozing.":"Enter your school number.","Sinfingiz harfini tanlang.":"Choose your class letter.","Maktablar ro'yxatini yuklab bo'lmadi. Internetni tekshiring.":"Could not load the list of schools. Check your internet connection.","(sizning maktabingiz)":"(your school)","maktab":"schools"});
 Object.assign(EN_EX,{"o'quvchi ko'rsatilmoqda":"students shown","kurs natijasi":"course results","(bir o'quvchi bir nechta kursda ishlagan bo'lsa, har biri alohida qator)":"(a student who practised several courses has one row per course)","Barcha viloyatlar":"All regions"});
 Object.assign(EN_EX,{"💬 Fikr bildirish":"💬 Feedback","Fikr, taklif yoki xato? Bizga yozing":"Feedback, an idea or a bug? Write to us","Sayt haqidagi fikringiz, taklifingiz yoki topgan xatoingizni yozing. Har bir fikrni o'qiymiz va saytni yaxshilashda foydalanamiz.":"Tell us what you think of the site, suggest an idea or report a mistake. We read every message and use it to improve the site.","Saytga bahoingiz":"Your rating of the site","Turi":"Type","💡 Taklif":"💡 Idea","🐞 Xato topdim":"🐞 I found a mistake","❓ Savol":"❓ Question","❤️ Yoqdi":"❤️ I like it","Boshqa":"Other","Fikringiz":"Your message","Yuborish":"Send","Bekor qilish":"Cancel","Iltimos, fikringizni yozing.":"Please write your message.","Rahmat! Fikringiz yuborildi 🙏":"Thank you! Your feedback has been sent 🙏","Fikr yuborish uchun avval tizimga kiring.":"Please sign in to send feedback.","Foydalanuvchilar fikrlari":"User feedback","Saytdagi «Fikr bildirish» orqali yuborilgan fikrlar. Faqat administrator ko'radi.":"Messages sent through «Feedback» on the site. Only the administrator can see them.","Barcha turlar":"All types","🐞 Xato":"🐞 Mistake","ta fikr":"messages","Hozircha fikr yo'q.":"No feedback yet.","O'chirish":"Delete","Fikringiz qabul qilindi. Keyingisini bir daqiqadan so'ng yuborishingiz mumkin.":"Your feedback was received. You can send another one in a minute.","Masalan: fizika savollarida xato bor, yoki qaysi funksiya yetishmayapti…":"For example: a physics question has a mistake, or a feature you are missing…"});
 Object.assign(EN_EX,{"Mening testlarim":"My tests","O'zingiz savol yozib yoki savollar bankidan tanlab test tuzing. Tayyor testni sinfga vazifa (nazorat ishi) qilib berishingiz yoki jonli o'yinda o'tkazishingiz mumkin.":"Build a test by writing your own questions or picking them from the question bank. You can then set it as homework (a class test) or run it as a live game.","+ Yangi test":"+ New test","Yangi test":"New test","Testni tahrirlash":"Edit test","Test nomi":"Test name","Masalan: 9-sinf, Kimyo, 3-chorak nazorat ishi":"For example: Year 9 Chemistry, term 3 test","Savollar:":"Questions:","Yangi savol yozish":"Write a new question","Savol matni":"Question text","To'g'ri javob":"Correct answer","Rasm (ixtiyoriy)":"Image (optional)","Rasmni olib tashlash":"Remove image","Izoh (ixtiyoriy, natijada ko'rsatiladi)":"Explanation (optional, shown in the results)","Savolni qo'shish":"Add question","O'zgarishni saqlash":"Save changes","Tahrirni bekor qilish":"Cancel editing","Savollar bankidan qo'shish":"Add from the question bank","Qidirish":"Search","Savol matnidan so'z":"A word from the question","Testni saqlash":"Save test","Savollar":"Questions","Savollar bankidan (tasodifiy)":"From the question bank (random)","Vazifa berish":"Set as homework","🎮 Jonli o'yin":"🎮 Live game","Tahrirlash":"Edit","Hali test tuzilmagan. «+ Yangi test» tugmasini bosing.":"No tests yet. Press «+ New test».","ta savol":"questions","+ Qo'shish":"+ Add","✓ Qo'shilgan":"✓ Added","Savol topilmadi.":"No questions found.","Test saqlandi":"Test saved","Savol qo'shildi":"Question added","Savol yangilandi":"Question updated","Ustoz testi":"Teacher's test","Testga nom bering.":"Give the test a name.","Testga kamida bitta savol qo'shing.":"Add at least one question to the test.","Savol matnini yozing.":"Write the question text.","To'rtala javob variantini yozing.":"Fill in all four answer options.","Bitta testda ko'pi bilan 60 ta savol bo'ladi.":"A test can have at most 60 questions.","Vazifa berish uchun yuqorida bitta sinfni tanlang.":"Choose one class above to set homework.","(grafik bilan)":"(with a graph)"});
@@ -2981,7 +3053,7 @@ if(top&&!RM)for(let i=0;i<26;i++){const s=document.createElement('i');s.classNam
 if(sub&&tin){const n=(()=>{try{let c=0;for(const k in (window.__DATA||{}))c+=(window.__DATA[k]||[]).length;return c}catch(e){return 0}})();
  const ul=document.createElement('ul');ul.className='wfeat';ul.setAttribute('aria-label',"Imkoniyatlar");
  const big=n>16000?Math.floor(n/1000)*1000:16000;
- ul.innerHTML=`<li><span class="e" aria-hidden="true">📚</span><b data-n="${big}">${big.toLocaleString('ru-RU')}</b>+ savol</li><li><span class="e" aria-hidden="true">🧪</span><b>5</b> fan</li><li><span class="e" aria-hidden="true">🏫</span><b>14</b> Prezident maktabi</li><li><span class="e" aria-hidden="true">🏆</span>Reyting va bellashuvlar</li>`;
+ ul.innerHTML=`<li><span class="e" aria-hidden="true">📚</span><b data-n="${big}">${big.toLocaleString('ru-RU')}</b>+ savol</li><li><span class="e" aria-hidden="true">🧪</span><b>5</b> fan</li><li><span class="e" aria-hidden="true">🏫</span><b>9 000+</b> maktab</li><li><span class="e" aria-hidden="true">🏆</span>Reyting va bellashuvlar</li>`;
  sub.after(ul);
  if(!RM){const b=ul.querySelector('b[data-n]'),T=+b.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400),v=Math.round(T*(1-Math.pow(1-k,3)));b.textContent=v.toLocaleString('ru-RU');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}
 
