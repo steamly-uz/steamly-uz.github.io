@@ -2351,10 +2351,11 @@ async function loadMk(force){
   if(!multi())return;
   const p=rper==='oy'?'oy':'hafta',k=curKey(p),key=p+'|'+k;
   try{if(!MKC||MKC.key!==key||force){
-    const C=db.collection('maktablar'),qs=await C.orderBy(new firebase.firestore.FieldPath(p,k),'desc').limit(10).get(),top=[];
-    qs.forEach(d=>{const b=((d.data()[p]||{})[k])||0;if(b>0)top.push({id:d.id,b})});
+    const C=db.collection('maktablar'),val=x=>((x[p]||{})[k])||0,add=(L,d)=>{const b=val(d.data());if(b>0)L.push({id:d.id,b})};let top=[];
+    try{(await C.orderBy(new firebase.firestore.FieldPath(p,k),'desc').limit(10).get()).forEach(d=>add(top,d))}
+    catch(e){console.error('Maktablar reytingi (top 10)',e);top=[];(await C.get()).forEach(d=>add(top,d));top=top.sort((a,b)=>b.b-a.b).slice(0,10)}
     let mine=null;
-    if(me&&!isT(me)&&!top.some(x=>x.id===maktab)){const s=await C.doc(maktab).get();mine={id:maktab,b:s.exists?(((s.data()[p]||{})[k])||0):0}}
+    if(me&&!isT(me)&&!top.some(x=>x.id===maktab)){const s=await C.doc(maktab).get();mine={id:maktab,b:s.exists?val(s.data()):0}}
     MKC={key,top,mine}}}catch(e){console.error('Maktablar reytingi',e);return}
   drawMk();
 }
