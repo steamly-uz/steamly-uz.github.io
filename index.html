@@ -55,6 +55,12 @@ h1{font:700 clamp(30px,5vw,48px)/1.05 Literata,Georgia,serif;margin:0 0 8px;text
 .seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:14px;background:#fff;border:1px solid var(--line)}
 .seg button{min-height:42px;padding:0 16px;border:0;border-radius:10px;background:transparent;color:var(--mut);font:600 14.5px Inter,sans-serif;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.secs{display:flex;width:fit-content;max-width:100%;margin-bottom:10px}.secs button{min-height:48px;font-size:15.5px;padding:0 20px}
+#secs button[aria-pressed=true]{background:#fff;color:#14275a;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+body.out #secs,body.t #secs,body.rep #secs{display:none}
+@media print{#secs{display:none!important}}
+@media(max-width:640px){#secs{display:grid;grid-template-columns:1fr 1fr;width:100%}#secs button{font-size:13px;min-height:44px;padding:6px 8px;line-height:1.25}}
+.gph .fl{fill:color-mix(in srgb,var(--acc) 14%,transparent);stroke:var(--acc);stroke-width:2.2;stroke-linejoin:round}.gph .dh{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-dasharray:5 4}.gph .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}.gph .tx{fill:var(--ink);font-size:14px;font-weight:600}
 .seg button:disabled{opacity:.45;cursor:not-allowed}
 .wrap{max-width:900px;margin:-44px auto 0;padding:0 max(4vw,16px) 60px;position:relative}
 .shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
@@ -788,6 +794,7 @@ body.out .wfeat{display:flex}
     <figure class="dq" id="dq" hidden><figcaption class="dql">Kun iqtibosi</figcaption><blockquote id="dqT"></blockquote><p class="dqa" id="dqA"></p></figure>
     <div class="ubar" id="ubar"><span class="uwho"><span class="uav nt" id="uAv" aria-hidden="true"></span><span><b id="uName"></b><span class="uemw"> · <span id="uEm" class="nt"></span></span> <span id="uBall"></span> <span id="offB" class="offb" hidden title="Internet yo'q. Mashq davom etadi, natijalar ulanganda saqlanadi.">📴 Oflayn</span></span></span><span class="uact"><button class="btn g" id="fbBtn" type="button">Fikr bildirish</button> <button class="btn g" id="bkBtn" type="button">Kitoblar</button> <button class="btn g" id="out" type="button">Chiqish</button></span></div>
     <p class="tip" id="iosTip" hidden>iPhone'ga o'rnatish: Safari'da «Ulashish» tugmasini bosing, keyin «Bosh ekranga qo'shish»ni tanlang.</p>
+    <div class="seg secs" id="secs" role="group" aria-label="Bo'lim"></div>
     <div class="seg" id="levels" role="group" aria-label="Daraja"></div>
   </div>
 </header>
@@ -1105,12 +1112,19 @@ body.out .wfeat{display:flex}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
-<script>window.__DATA={};window.__SVM={"edx-math":{"f":"s/edx-math.7935a5bb82.js","n":2252},"cam-phys-as":{"f":"s/cam-phys-as.5037d60f0f.js","n":675},"cig-math":{"f":"s/cig-math.cae4b0ad57.js","n":990},"cam-cs-a":{"f":"s/cam-cs-a.ef16a9e906.js","n":361},"cam-chem-a":{"f":"s/cam-chem-a.cc29f6a172.js","n":540},"cig-phys":{"f":"s/cig-phys.dfcc55ef80.js","n":1125},"cam-cs-as":{"f":"s/cam-cs-as.da8c956df8.js","n":583},"edx-chem":{"f":"s/edx-chem.7a138d5d59.js","n":1305},"cam-phys-a":{"f":"s/cam-phys-a.728abbce01.js","n":720},"edx-phys":{"f":"s/edx-phys.f05d30990a.js","n":1261},"edx-cs":{"f":"s/edx-cs.a35c8a1ce9.js","n":1306},"cig-chem":{"f":"s/cig-chem.9e4ebfe992.js","n":990},"edx-bio":{"f":"s/edx-bio.e401406b2a.js","n":991},"cam-bio-a":{"f":"s/cam-bio-a.aec9549bd3.js","n":360},"cig-bio":{"f":"s/cig-bio.4592f59c2f.js","n":900},"cig-cs":{"f":"s/cig-cs.f03da403b3.js","n":450},"cam-bio":{"f":"s/cam-bio.d410d0290e.js","n":495},"cam-math-as":{"f":"s/cam-math-as.04b35caa19.js","n":315},"cam-math-a":{"f":"s/cam-math-a.02d5ef3a1e.js","n":405},"cam-chem-as":{"f":"s/cam-chem-as.e0b3d5908e.js","n":810}};window.__MKF="s/maktab.11791d414d.js"</script>
+<script>window.__DATA={};window.__SVM={"edx-math":{"f":"s/edx-math.7935a5bb82.js","n":2252},"cam-phys-as":{"f":"s/cam-phys-as.5037d60f0f.js","n":675},"cig-math":{"f":"s/cig-math.cae4b0ad57.js","n":990},"cam-cs-a":{"f":"s/cam-cs-a.ef16a9e906.js","n":361},"cam-chem-a":{"f":"s/cam-chem-a.cc29f6a172.js","n":540},"cig-phys":{"f":"s/cig-phys.dfcc55ef80.js","n":1125},"cam-cs-as":{"f":"s/cam-cs-as.da8c956df8.js","n":583},"edx-chem":{"f":"s/edx-chem.7a138d5d59.js","n":1305},"cam-phys-a":{"f":"s/cam-phys-a.728abbce01.js","n":720},"edx-phys":{"f":"s/edx-phys.f05d30990a.js","n":1261},"edx-cs":{"f":"s/edx-cs.a35c8a1ce9.js","n":1306},"cig-chem":{"f":"s/cig-chem.9e4ebfe992.js","n":990},"edx-bio":{"f":"s/edx-bio.e401406b2a.js","n":991},"cam-bio-a":{"f":"s/cam-bio-a.aec9549bd3.js","n":360},"cig-bio":{"f":"s/cig-bio.4592f59c2f.js","n":900},"cig-cs":{"f":"s/cig-cs.f03da403b3.js","n":450},"cam-bio":{"f":"s/cam-bio.d410d0290e.js","n":495},"cam-math-as":{"f":"s/cam-math-as.04b35caa19.js","n":315},"cam-math-a":{"f":"s/cam-math-a.02d5ef3a1e.js","n":405},"cam-chem-as":{"f":"s/cam-chem-as.e0b3d5908e.js","n":810},"uz5-math":{"f":"s/uz5-math.7b5e7ea897.js","n":495}};window.__MKF="s/maktab.11791d414d.js"</script>
 <script>
 {
-const LEVELS=[['igcse','IGCSE · Pearson Edexcel'],['cigcse','IGCSE · Cambridge'],['as','AS Level · Cambridge'],['al','A Level · Cambridge']];
-const SUBJ=[['bio','Biologiya'],['chem','Kimyo'],['phys','Fizika'],['cs','Informatika (CS)'],['math','Matematika']];
+const LEVELS=[['igcse','IGCSE · Pearson Edexcel'],['cigcse','IGCSE · Cambridge'],['as','AS Level · Cambridge'],['al','A Level · Cambridge'],['m5','5-sinf'],['m6','6-sinf'],['m7','7-sinf'],['m8','8-sinf'],['m9','9-sinf'],['m10','10-sinf'],['m11','11-sinf']];
+const SUBJ=[['bio','Biologiya'],['chem','Kimyo'],['phys','Fizika'],['cs','Informatika (CS)'],['math','Matematika'],['alg','Algebra'],['geom','Geometriya'],['ona','Ona tili'],['adab','Adabiyot'],['uzb',"O'zbek tili"],['eng','Ingliz tili'],['rus','Rus tili'],['nem','Nemis tili'],['fra','Fransuz tili'],['tabiiy','Tabiiy fanlar'],['geo','Geografiya'],['inf','Informatika'],['tarix','Tarix'],['uztar',"O'zbekiston tarixi"],['huquq','Huquq'],['iqt','Iqtisodiyot'],['texn','Texnologiya'],['chiz','Chizmachilik'],['astro','Astronomiya'],['tadb','Tadbirkorlik']];
+/* bo'limlar: xalqaro dasturlar va maktab darsliklari (5-11-sinf). Maktab fanlari sinf bo'yicha (darsliklar ro'yxati: infoedu.uz) */
+const SECS=[['x','🌍 Xalqaro dasturlar'],['m','🏫 Maktab darsliklari · 5–11-sinf']],XS=['bio','chem','phys','cs','math'];
+const MSUB={m5:['math','ona','adab','eng','rus','tabiiy','bio','geo','inf','tarix','texn','uzb','nem','fra'],m6:['math','ona','adab','eng','rus','bio','phys','geo','inf','tarix','texn','uzb','nem','fra'],m7:['alg','geom','ona','adab','eng','rus','bio','phys','chem','geo','inf','tarix','uztar','texn','nem','fra'],m8:['alg','geom','ona','adab','eng','rus','bio','phys','chem','geo','inf','tarix','uztar','huquq','iqt','chiz','texn','uzb','nem','fra'],m9:['alg','geom','ona','adab','eng','rus','bio','phys','chem','geo','inf','tarix','uztar','huquq','iqt','chiz','texn','uzb','nem','fra'],m10:['math','geom','ona','adab','eng','rus','bio','phys','chem','geo','inf','tarix','uztar','huquq','fra'],m11:['math','ona','adab','eng','rus','bio','phys','chem','astro','inf','tarix','uztar','huquq','tadb','nem','fra']};
+const secOf=l=>/^m\d/.test(l)?'m':'x';
 const COURSES={
+/*UZ*/
+ "uz5-math":{name:"Matematika 5-sinf · «AHA! Matematika» (2024)",topics:{1:"1. 1 milliongacha bo'lgan sonlar",2:"2. 10 milliongacha bo'lgan sonlar",3:"3. Sonni 10, 100 va 1000 ga ko'paytirish",4:"4. Sonni o'nlik, yuzlik va mingliklarga ko'paytirish",5:"5. Sonni 10, 100 va 1000 ga bo'lish",6:"6. Sonni o'nlik, yuzlik va mingliklarga bo'lish",7:"7. Qavssiz ifodalarda amallar tartibi",8:"8. Qavsli ifodalarda amallar tartibi",9:"9. Matnli masalalar (to'rt amal)"}},
+/*UZEND*/
  'edx-cs':{name:'Edexcel IGCSE Computer Science (4CP0)',topics:{1:'1 Understanding algorithms',2:'2 Creating algorithms',3:'3 Sorting and searching algorithms',4:'4 Decomposition and abstraction',5:'5 Develop code',6:'6 Making programs easy to read',7:'7 Strings',8:'8 Data structures',9:'9 Input/output',10:'10 Subprograms',11:'11 Testing and evaluation',12:'12 Binary',13:'13 Data representation',14:'14 Data storage and compression',15:'15 Encryption',16:'16 Machines and computational modelling',17:'17 Hardware',18:'18 Logic',19:'19 Software',20:'20 Programming languages',21:'21 Networks',22:'22 Network security',23:'23 The internet and the World Wide Web',24:'24 Computing and the environment',25:'25 Privacy',26:'26 Digital inclusion',27:'27 Professionalism',28:'28 Computing and the legal framework',29:'29 Current and emerging technologies'}},
  'edx-math':{name:'Edexcel IGCSE Mathematics A (4MA1)',topics:{1:"Number 1: fractions, order of operations, s.f. and d.p.",2:"Algebra 1: simplifying, brackets, solving equations",3:"Graphs 1: gradient, plotting straight lines, conversion graphs",4:"Shape & Space 1: triangles, quadrilaterals, polygons, constructions, similar triangles",5:"Sets 1: set notation, Venn diagrams",6:"Number 2: standard form, percentages, % increase and decrease",7:"Algebra 2: algebraic fractions, roots and powers, indices, inequalities",8:"Graphs 2: straight-line graphs, simultaneous equations graphically",9:"Shape & Space 2: Pythagoras, circle theorems",10:"Handling Data 1: statistical investigation, presenting data, averages",11:"Number 3: prime factors, HCF and LCM, ratio",12:"Algebra 3: factorising, equations with fractions, simultaneous equations",13:"Graphs 3: distance–time and speed–time graphs",14:"Shape & Space 3: tangent ratio",15:"Handling Data 2: frequency tables, discrete and continuous data",16:"Number 4: compound and inverse percentages",17:"Algebra 4: using formulae, change of subject",18:"Graphs 4: quadratic graphs",19:"Shape & Space 4: sine and cosine ratios",20:"Handling Data 3: dispersion, quartiles, cumulative frequency",21:"Number 5: calculators, estimating, upper and lower bounds",22:"Algebra 5: expanding brackets, factorising and solving quadratics",23:"Graphs 5: inequalities, perpendicular lines, mid-points, distance",24:"Shape & Space 5: transformations",25:"Handling Data 4: probability – single events",26:"Number 6: direct and inverse proportion, fractional and negative indices",27:"Algebra 6: proportion, indices",28:"Sequences: nth term, arithmetic sequences and series",29:"Shape & Space 6: circle theorems 2, intersecting chords",30:"Sets 2: three-set problems, shading, set-builder notation",31:"Number 7: recurring decimals, advanced calculator problems",32:"Algebra 7: quadratics (factorising, completing the square, formula), quadratic inequalities",33:"Graphs 6: cubic and reciprocal graphs",34:"Shape & Space 7: arcs and sectors, solids, similar shapes",35:"Sets 3: probability and conditional probability with Venn diagrams",36:"Number 8: converting units, compound measures",37:"Algebra 8: functions, domain and range, composite and inverse",38:"Graphs 7: solving equations using graphs",39:"Shape & Space 8: vectors",40:"Handling Data 5: laws of probability, tree diagrams, conditional probability",41:"Number 9: costs, taxation, salaries, foreign currency",42:"Algebra 9: linear and non-linear simultaneous equations, proof",43:"Graphs 8: gradient of a curve, transforming graphs",44:"Shape & Space 9: 3D trigonometry",45:"Handling Data 6: histograms",46:"Number 10: rational and irrational numbers, surds",47:"Algebra 10: algebraic fractions",48:"Graphs 9: differentiation, stationary points, motion",49:"Shape & Space 10: trig graphs, sine rule, cosine rule, area of triangle",50:"Handling Data 7: more compound probability, tree diagrams, conditional"}},
  'edx-phys':{name:'Edexcel IGCSE Physics (4PH1)',topics:{1:'1 Movement and position',2:'2 Forces and shape',3:'3 Forces and movement',4:'4 Momentum',5:'5 The turning effect of forces',6:'6 Mains electricity',7:'7 Current and voltage in circuits',8:'8 Electrical resistance',9:'9 Electric charge',10:'10 Properties of waves',11:'11 The electromagnetic spectrum',12:'12 Light waves',13:'13 Sound',14:'14 Energy transfers',15:'15 Thermal energy',16:'16 Work and power',17:'17 Energy resources and electricity generation',18:'18 Density and pressure',19:'19 Solids, liquids and gases',20:'20 Magnetism and electromagnetism',21:'21 Electric motors and electromagnetic induction',22:'22 Atoms and radioactivity',23:'23 Radiation and half-life',24:'24 Applications of radioactivity',25:'25 Fission and fusion',26:'26 Motion in the Universe',27:'27 Stellar evolution',28:'28 Cosmology'}},
@@ -1132,7 +1146,7 @@ const COURSES={
  'cam-bio':{name:'Cambridge AS Level Biology (9700)',topics:{1:'1 Cell structure',2:'2 Biological molecules',3:'3 Enzymes',4:'4 Cell membranes and transport',5:'5 The mitotic cell cycle',6:'6 Nucleic acids and protein synthesis',7:'7 Transport in plants',8:'8 Transport in mammals',9:'9 Gas exchange',10:'10 Infectious disease',11:'11 Immunity'}},
  'cam-bio-a':{name:'Cambridge A Level Biology (9700)',topics:{12:'12 Energy and respiration',13:'13 Photosynthesis',14:'14 Homeostasis',15:'15 Control and coordination',16:'16 Inheritance',17:'17 Selection and evolution',18:'18 Classification, biodiversity and conservation',19:'19 Genetic technology'}}
 };
-const CID={igcse:{bio:'edx-bio',chem:'edx-chem',phys:'edx-phys',cs:'edx-cs',math:'edx-math'},cigcse:{bio:'cig-bio',chem:'cig-chem',phys:'cig-phys',cs:'cig-cs',math:'cig-math'},as:{bio:'cam-bio',chem:'cam-chem-as',phys:'cam-phys-as',cs:'cam-cs-as',math:'cam-math-as'},al:{bio:'cam-bio-a',chem:'cam-chem-a',phys:'cam-phys-a',cs:'cam-cs-a',math:'cam-math-a'}};
+const CID={m5:{math:'uz5-math'},m6:{},m7:{},m8:{},m9:{},m10:{},m11:{},igcse:{bio:'edx-bio',chem:'edx-chem',phys:'edx-phys',cs:'edx-cs',math:'edx-math'},cigcse:{bio:'cig-bio',chem:'cig-chem',phys:'cig-phys',cs:'cig-cs',math:'cig-math'},as:{bio:'cam-bio',chem:'cam-chem-as',phys:'cam-phys-as',cs:'cam-cs-as',math:'cam-math-as'},al:{bio:'cam-bio-a',chem:'cam-chem-a',phys:'cam-phys-a',cs:'cam-cs-a',math:'cam-math-a'}};
 const BANK=[];
 const L='bio9700_v1';
 let prog={},custom=[],ui={};
@@ -1396,8 +1410,8 @@ const media=q=>q.svg?'<div class="gph nt">'+q.svg+'</div>':okImg(q.img)?'<div cl
 function gAid(q){if(!q.gen)return q.id;const d=dayKey(),n=bugun.d===d?bugun.ids.filter(x=>String(x).startsWith(q.id+'#')).length:0;return n<3?q.id+'#'+n:null}
 
 const ICON={bio:'<path d="M12 21c-5-3-8-7-8-12a8 8 0 0 1 16 0c0 5-3 9-8 12z"/><path d="M12 21V9M12 13l-3-3M12 16l3-3"/>',chem:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/>',phys:'<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="3.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(120 12 12)"/>',cs:'<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',math:'<path d="M17 5H7l5 7-5 7h10"/>'};
-const COL={bio:'#1f8a5b',chem:'#d4572a',phys:'#2563c9',cs:'#6a4fd0',math:'#b07a0c'};
-const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
+const COL0={bio:'#1f8a5b',chem:'#d4572a',phys:'#2563c9',cs:'#6a4fd0',math:'#b07a0c',alg:'#b07a0c',geom:'#a3620a',inf:'#6a4fd0',geo:'#0f7b8a',tabiiy:'#2f8f3a'},COL=new Proxy(COL0,{get:(o,k)=>o[k]||'#5b6b86'}),SB0=Object.fromEntries(SUBJ);
+const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[{alg:'math',geom:'math',inf:'cs'}[k]||k]||'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>'}</svg>`;
 const cstK=c=>'cst_'+(me&&me.uid||'')+'_'+c;
 const cstat=c=>{
   if(!cReady(c)){let z=null;try{z=JSON.parse(localStorage.getItem(cstK(c)))}catch(e){}return z&&typeof z.n==='number'?z:{n:(SVM[c]||{}).n||0,k:0,s:0,x:0}}
@@ -1414,12 +1428,14 @@ function stats(){
   nishRun();shelf();myStat();
 }
 function shelf(){
-  $('subjects').innerHTML=SUBJ.map(([k,v])=>{const c=CID[lvl][k];if(!c)return `<button class="sc" style="--c:${COL[k]}" disabled><span class="ic">${svgI(k)}</span><b>${v}</b><small>tez orada</small></button>`;const st=cstat(c);return `<button class="sc" style="--c:${COL[k]}" data-s="${k}" aria-pressed="${k===subj}"><span class="ic">${svgI(k)}</span><b>${v}</b><small>${st.n} savol · ${st.n?Math.round(st.k/st.n*100):0}%</small><span class="bar"><i style="width:${st.n?st.k/st.n*100:0}%"></i></span></button>`}).join('');
+  const SS=secOf(lvl)==='m'?(MSUB[lvl]||[]).map(k=>[k,SB0[k]]):SUBJ.filter(([k])=>XS.includes(k));
+  $('subjects').innerHTML=SS.map(([k,v])=>{const c=CID[lvl][k];if(!c)return `<button class="sc" style="--c:${COL[k]}" disabled><span class="ic">${svgI(k)}</span><b>${v}</b><small>tez orada</small></button>`;const st=cstat(c);return `<button class="sc" style="--c:${COL[k]}" data-s="${k}" aria-pressed="${k===subj}"><span class="ic">${svgI(k)}</span><b>${v}</b><small>${st.n} savol · ${st.n?Math.round(st.k/st.n*100):0}%</small><span class="bar"><i style="width:${st.n?st.k/st.n*100:0}%"></i></span></button>`}).join('');
 }
 function chips(){
   document.documentElement.style.setProperty('--acc',COL[subj]);
   document.documentElement.style.setProperty('--accs','color-mix(in srgb,'+COL[subj]+' 9%,transparent)');
-  $('levels').innerHTML=LEVELS.map(([k,v])=>{const ok=Object.keys(CID[k]).length>0;return `<button data-l="${k}" aria-pressed="${k===lvl}" ${ok?'':'disabled'}>${v}${ok?'':' · tez orada'}</button>`}).join('');
+  const sc=secOf(lvl);$('secs').innerHTML=SECS.map(([k,v])=>`<button type="button" data-sec="${k}" aria-pressed="${k===sc}">${v}</button>`).join('');
+  $('levels').innerHTML=LEVELS.filter(([k])=>secOf(k)===sc).map(([k,v])=>{const ok=Object.keys(CID[k]).length>0;return `<button data-l="${k}" aria-pressed="${k===lvl}" ${ok?'':'disabled'}>${v}${ok?'':' · tez orada'}</button>`}).join('');
   const te=Object.entries(TOP());
   $('topics').innerHTML=te.length>6?`<select id="tsel" aria-label="Mavzu"><option value="0">Barcha mavzular (${te.length} ta)</option>${te.map(([k,v])=>`<option class="nt" value="${k}" ${+k===topic?'selected':''}>${v}</option>`).join('')}</select>`:[[0,'Hammasi'],...te].map(([k,v])=>`<button class="chip" data-t="${k}" aria-pressed="${+k===topic}">${+k?'<span class="nt">'+v+'</span>':v}</button>`).join('');
   const nw=all().filter(q=>q.a===-1).length,nd=all().filter(q=>due(prog[q.id])).length;
@@ -1430,7 +1446,7 @@ function chips(){
   shelf();
 }
 function pool(){
-  let p=all().filter(q=>(!topic||q.t===topic)&&(qtype==='all'||(qtype==='g'?!!(q.gen||q.img):(qtype==='w')===(q.a===-1))));
+  let p=all().filter(q=>(!topic||q.t===topic)&&(qtype==='all'||(qtype==='g'?!!(q.gen||q.img||q.svg):(qtype==='w')===(q.a===-1))));
   if(mode==='x')p=p.filter(q=>prog[q.id]&&prog[q.id].s&&prog[q.id].b===0);
   if(mode==='new')p=p.filter(q=>!prog[q.id]||!prog[q.id].s);
   if(mode==='due')p=p.filter(q=>due(prog[q.id]));
@@ -1471,11 +1487,13 @@ function answer(i){
 }
 const norm=s=>String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[−–]/g,'-').replace(/>=/g,'≥').replace(/<=/g,'≤').replace(/(^|[\s(,=<>≤≥])-(?=\d)/g,'$1~').replace(/[‐-―\-_/]/g,' ').replace(/[^a-z0-9.+ <>=≤≥~]/g,'').replace(/~/g,'-').replace(/\s+/g,' ').replace(/\.$/,'').trim().replace(/^(the|a|an) /,'');
 function score(ok){const g=prog[cur.id]||{b:0,s:0,w:0};g.s=(g.s||0)+1;g.d=DN();if(ok)g.b=Math.min((g.b||0)+1,4);else{g.b=0;g.w=(g.w||0)+1}prog[cur.id]=g;save();sess.n++;if(ok)sess.r++;last=cur.id}
-const wOk=(q,txt)=>{if(typeof txt!=='string'||!txt.trim())return false;const sq=s=>norm(s).replace(/ /g,'');return (q.o||[]).some(a=>norm(a)?(norm(a)===norm(txt)||sq(a)===sq(txt)):String(a).trim()===txt.trim())};
+const czN=s=>String(s).toLowerCase().replace(/[‘’ʻʼ`´]/g,"'").replace(/[−–]/g,'-').replace(/×/g,'*').replace(/(\d)\s*,\s*(?=\d)/g,'$1.').replace(/(\d) (?=\d{3}(?!\d))/g,'$1').replace(/\s*([\/:+*=-])\s*/g,'$1').replace(/\s+/g,' ').replace(/[.;!]+$/,'').trim();
+const uzOk=(q,txt)=>/^uz/.test(q.c||'')?(q.o||[]).some(a=>czN(a)===czN(txt)):null;
+const wOk=(q,txt)=>{if(typeof txt!=='string'||!txt.trim())return false;const u=uzOk(q,txt);if(u!==null)return u;const sq=s=>norm(s).replace(/ /g,'');return (q.o||[]).some(a=>norm(a)?(norm(a)===norm(txt)||sq(a)===sq(txt)):String(a).trim()===txt.trim())};
 const xHas=x=>typeof x==='string'?!!x.trim():x>=0,xOk=(q,x)=>q.a===-1?wOk(q,x):x===q.a;
 function answerW(txt){
   if(answered||!cur||!txt.trim())return;answered=true;
-  const sq=s=>norm(s).replace(/ /g,'');const ok=cur.o.some(a=>norm(a)?(norm(a)===norm(txt)||sq(a)===sq(txt)):a.trim()===txt.trim());score(ok);const pts=ok?award(cur.id):0;render();$('wi').value=txt;
+  const sq=s=>norm(s).replace(/ /g,'');const uo=uzOk(cur,txt);const ok=uo!==null?uo:cur.o.some(a=>norm(a)?(norm(a)===norm(txt)||sq(a)===sq(txt)):a.trim()===txt.trim());score(ok);const pts=ok?award(cur.id):0;render();$('wi').value=txt;
   $('fbx').innerHTML=`<div class="fb ${ok?'':'no'}"><b>${ok?"To'g'ri!"+(pts?' +'+pts+' ball':''):"Noto'g'ri."}</b>${ok?'':`Siz yozdingiz: <i class="nt">${esc(txt)}</i>. `}To'g'ri javob: <b class="nt" style="display:inline;color:inherit">${esc(cur.o[0])}</b>${cur.o.length>1?` (yoki: <span class="nt">${cur.o.slice(1).map(esc).join(', ')}</span>)`:''}.<br>${exE(cur)?'<span class="nt xpl">'+esc(exE(cur))+'</span>':''}${ok?'':`<div style="margin-top:10px"><button class="btn g" id="fix" type="button">Javobim aslida to'g'ri edi</button></div>`}</div>`;
   stats();$('nx').focus();
 }
@@ -1654,7 +1672,8 @@ document.addEventListener('click',e=>{
     else if(exRun()){EX.i+=a==='next'?1:-1;exDraw()}
     return}
   if(t.dataset.wt){if(!exLeave())return;topic=+t.dataset.wt;mode='mix';chips();next();$('qb').scrollIntoView({behavior:'smooth',block:'center'});return}
-  if((t.dataset.l||t.dataset.s||t.dataset.t!==undefined||(t.dataset.m&&t.dataset.m!==mode)||t.dataset.qt)&&!exLeave())return;
+  if((t.dataset.l||t.dataset.sec||t.dataset.s||t.dataset.t!==undefined||(t.dataset.m&&t.dataset.m!==mode)||t.dataset.qt)&&!exLeave())return;
+  if(t.dataset.sec&&t.dataset.sec!==secOf(lvl)){const L0=LEVELS.find(([k])=>secOf(k)===t.dataset.sec&&Object.keys(CID[k]).length);if(L0){lvl=L0[0];subj=Object.keys(CID[lvl])[0];topic=0;refresh()}return}
   if(t.dataset.l){lvl=t.dataset.l;if(!CID[lvl][subj])subj=Object.keys(CID[lvl])[0]||subj;refresh()}
   else if(t.dataset.s){subj=t.dataset.s;refresh()}
   else if(t.dataset.t!==undefined){topic=+t.dataset.t;chips();next()}
@@ -1702,11 +1721,11 @@ function applyMode(){document.documentElement.dataset.mode=dm;$('modeBtn').inner
 $('modeBtn').addEventListener('click',()=>{dm=dm==='dark'?'light':'dark';try{localStorage.setItem('bio_mode',dm)}catch(e){};applyMode()});
 applyMode();
 $('qb').innerHTML='<div class="empty">Savollar yuklanmoqda…</div>';
-const bankP=Promise.all(Object.keys(COURSES).map(c=>Promise.resolve(window.__DATA[c]||[]).then(rows=>rows.forEach(([id,t,q,o,a,e])=>BANK.push({id,c,t,q,o,a,e}))))).then(addGen);
+const bankP=Promise.all(Object.keys(COURSES).map(c=>Promise.resolve(window.__DATA[c]||[]).then(rows=>rows.forEach(([id,t,q,o,a,e,g])=>BANK.push(g?{id,c,t,q,o,a,e,svg:g}:{id,c,t,q,o,a,e}))))).then(addGen);
 /* savollar fanlar bo'yicha alohida fayllarda (build.py): faqat kerakli fan yuklanadi */
 const SVM=window.__SVM||{},cP={};
 const unRot=s=>Array.from(String(s||'')).reverse().map(ch=>{const k=ch.charCodeAt(0);return k>=65&&k<=90?String.fromCharCode((k-52)%26+65):k>=97&&k<=122?String.fromCharCode((k-84)%26+97):k>=48&&k<=57?String.fromCharCode((k-43)%10+48):ch}).join('');
-window.__SV=(c,rows)=>{window.__DATA[c]=rows.map(([id,t,q,o,a,e])=>[id,t,q,o,a<0?a:(a-hs(id)%4+4)%4,unRot(e)])};
+window.__SV=(c,rows)=>{window.__DATA[c]=rows.map(([id,t,q,o,a,e,g])=>[id,t,q,o,a<0?a:(a-hs(id)%4+4)%4,unRot(e),g||''])};
 const cReady=c=>!SVM[c]||!!window.__DATA[c];
 function loadC(c){
   if(cReady(c))return Promise.resolve();
@@ -1952,7 +1971,7 @@ $('rRe').addEventListener('click',()=>loadRank(true));
 let OVR={};
 function rebuildBank(){
   BANK.length=0;
-  Object.keys(COURSES).forEach(c=>(window.__DATA[c]||[]).forEach(([id,t,q,o,a,e])=>BANK.push({id,c,t,q,o,a,e})));
+  Object.keys(COURSES).forEach(c=>(window.__DATA[c]||[]).forEach(([id,t,q,o,a,e,g])=>BANK.push(g?{id,c,t,q,o,a,e,svg:g}:{id,c,t,q,o,a,e})));
   const at=new Map(BANK.map((q,i)=>[q.id,i])),hide=new Set();
   for(const id in OVR){
     const v=OVR[id];if(v.yashirin){hide.add(id);continue}
@@ -1970,7 +1989,7 @@ async function loadOvr(){
 let qeLvl='igcse',qeSub='bio',qeEdit=null;
 const qeCourse=()=>CID[qeLvl][qeSub];
 const opts=list=>list.map(([k,v])=>`<option value="${esc(k)}">${esc(v)}</option>`).join('');
-function qeInit(){$('qLvl').innerHTML=opts(LEVELS);$('qLvl').value=qeLvl;qeSubs()}
+function qeInit(){$('qLvl').innerHTML=opts(LEVELS.filter(([k])=>Object.keys(CID[k]).length));$('qLvl').value=qeLvl;qeSubs()}
 function qeSubs(){
   const av=SUBJ.filter(([k])=>CID[qeLvl][k]);if(!CID[qeLvl][qeSub])qeSub=av[0][0];
   $('qSub').innerHTML=opts(av);$('qSub').value=qeSub;qeTopics();
@@ -1983,7 +2002,7 @@ function qeTopics(){
 }
 function qeAll(){
   const c=qeCourse(),seen=new Set(),out=[];
-  (window.__DATA[c]||[]).forEach(([id,t,q,o,a,e])=>{seen.add(id);const v=OVR[id];out.push(v&&!v.yashirin?{id,c,t:v.t,q:v.q,o:v.o,a:v.a,e:v.e||'',img:v.img||'',st:'ed'}:{id,c,t,q,o,a,e:e||'',st:v?'hid':''})});
+  (window.__DATA[c]||[]).forEach(([id,t,q,o,a,e,g])=>{seen.add(id);const v=OVR[id];out.push(v&&!v.yashirin?{id,c,t:v.t,q:v.q,o:v.o,a:v.a,e:v.e||'',img:v.img||'',st:'ed'}:{id,c,t,q,o,a,e:e||'',svg:g||'',st:v?'hid':''})});
   for(const id in OVR){const v=OVR[id];if(!seen.has(id)&&v.c===c)out.push({id,c,t:v.t,q:v.q,o:v.o,a:v.a,e:v.e||'',img:v.img||'',st:'new'})}
   return out;
 }
@@ -2383,7 +2402,7 @@ function drawAn(){
 
 /* ---------- o'qituvchi: uy vazifasi va sinf testi ---------- */
 function hwInit(){
-  $('hwC').innerHTML=LEVELS.map(([l,ln])=>`<optgroup label="${esc(ln)}">${Object.values(CID[l]).map(c=>`<option class="nt" value="${c}">${esc(COURSES[c].name)}</option>`).join('')}</optgroup>`).join('');
+  $('hwC').innerHTML=LEVELS.filter(([l])=>Object.keys(CID[l]).length).map(([l,ln])=>`<optgroup label="${esc(ln)}">${Object.values(CID[l]).map(c=>`<option class="nt" value="${c}">${esc(COURSES[c].name)}</option>`).join('')}</optgroup>`).join('');
   hwTop();
   $('hwN').innerHTML=[5,10,15,20,25,30,40].map(n=>`<option value="${n}" ${n===10?'selected':''}>${n} ta savol</option>`).join('');
   $('hwM').innerHTML=[5,10,15,20,30,45,60,90].map(m=>`<option value="${m}" ${m===20?'selected':''}>${m} daqiqa</option>`).join('');
