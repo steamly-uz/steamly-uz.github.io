@@ -1577,16 +1577,22 @@ function answer(i){
   $('fbx').innerHTML=`<div class="fb ${ok?'':'no'}"><b>${ok?"To'g'ri!"+(pts?' +'+pts+' ball':''):"Noto'g'ri. To'g'ri javob: "+'ABCD'[cur.a]}</b>${exE(cur)?'<span class="nt xpl">'+esc(exE(cur))+'</span>':''}</div>`;
   stats();$('nx').focus();
 }
-const norm=s=>String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[−–]/g,'-').replace(/>=/g,'≥').replace(/<=/g,'≤').replace(/(^|[\s(,=<>≤≥])-(?=\d)/g,'$1~').replace(/[‐-―\-_/]/g,' ').replace(/[^a-z0-9.+ <>=≤≥~]/g,'').replace(/~/g,'-').replace(/\s+/g,' ').replace(/\.$/,'').trim().replace(/^(the|a|an) /,'');
+const norm=s=>String(s).normalize('NFC').toLowerCase().replace(/й/g,'j').replace(/ß/g,'ss').replace(/œ/g,'oe').replace(/æ/g,'ae').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[−–]/g,'-').replace(/>=/g,'≥').replace(/<=/g,'≤').replace(/(^|[\s(,=<>≤≥])-(?=\d)/g,'$1~').replace(/[‐-―\-_/]/g,' ').replace(/[^a-zа-я0-9.+ <>=≤≥~]/g,'').replace(/~/g,'-').replace(/\s+/g,' ').replace(/\.$/,'').trim().replace(/^(the|a|an) /,'');
 function score(ok){const g=prog[cur.id]||{b:0,s:0,w:0};g.s=(g.s||0)+1;g.d=DN();if(ok)g.b=Math.min((g.b||0)+1,4);else{g.b=0;g.w=(g.w||0)+1}prog[cur.id]=g;save();sess.n++;if(ok)sess.r++;last=cur.id}
 const czN=s=>String(s).toLowerCase().replace(/[‘’ʻʼ`´]/g,"'").replace(/[−–]/g,'-').replace(/[×·⋅]/g,'*').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>'^'+[...m].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join('')).replace(/(\d)\s*,\s*(?=\d)/g,'$1.').replace(/(\d) (?=\d{3}(?!\d))/g,'$1').replace(/\s*([\/:+*=^-])\s*/g,'$1').replace(/(\d)\*(?=[a-z(])/g,'$1').replace(/\)\*(?=[a-z(])/g,')').replace(/\s+/g,' ').replace(/[.;!]+$/,'').trim();
-const uzOk=(q,txt)=>/^uz/.test(q.c||'')?(q.o||[]).some(a=>czN(a)===czN(txt)):null;
+// Maktab kurslari: avval aniq taqqoslash (czN), so'z bilan yoziladigan javoblarda esa vergul, defis, apostrof va urg'u belgisi farqi hisobga olinmaydi
+const uzM=s=>norm(String(s).replace(/(\d)\s*,\s*(?=\d)/g,'$1.').replace(/(\d) (?=\d{3}(?!\d))/g,'$1'));
+const uzT=(c,a)=>/-(eng|rus|uzb|nem|fra|ona|adab)$/.test(c)?/\p{L}{2}/u.test(a):!/\d/.test(a)&&/\p{L}{3}/u.test(a)&&/^[\p{L}\p{M}'’‘ʻʼ`´ ,.!?…«»“”":;()–-]+$/u.test(a);
+// «~a|b|c?» — bo'laklar istalgan tartibda kelishi mumkin («?» — tushib qolishi mumkin)
+const uzE=(a,s)=>{const f=(s,L)=>s?L.some((x,i)=>(s===x[0]||s.startsWith(x[0]+' '))&&f(s.slice(x[0].length+1),L.filter((_,j)=>j!==i))):L.every(x=>x[1]);return f(uzM(s),a.slice(1).split('|').map(x=>x.endsWith('?')?[uzM(x.slice(0,-1)),1]:[uzM(x),0]))};
+const uzH=s=>/^\s*[АВСДБ]\s*$/i.test(s)?s.trim().toUpperCase().replace(/[АВСДБ]/,x=>'ABCDB'['АВСДБ'.indexOf(x)]):s;
+const uzOk=(q,txt)=>/^uz/.test(q.c||'')?(q.o||[]).some(a=>/^[A-D]$/.test(a)?a===czN(uzH(txt)).toUpperCase():a[0]==='~'?uzE(a,txt):czN(a)===czN(txt)||uzT(q.c,a)&&uzM(a)!==''&&uzM(a)===uzM(txt)):null;
 const wOk=(q,txt)=>{if(typeof txt!=='string'||!txt.trim())return false;const u=uzOk(q,txt);if(u!==null)return u;const sq=s=>norm(s).replace(/ /g,'');return (q.o||[]).some(a=>norm(a)?(norm(a)===norm(txt)||sq(a)===sq(txt)):String(a).trim()===txt.trim())};
 const xHas=x=>typeof x==='string'?!!x.trim():x>=0,xOk=(q,x)=>q.a===-1?wOk(q,x):x===q.a;
 function answerW(txt){
   if(answered||!cur||!txt.trim())return;answered=true;
   const sq=s=>norm(s).replace(/ /g,'');const uo=uzOk(cur,txt);const ok=uo!==null?uo:cur.o.some(a=>norm(a)?(norm(a)===norm(txt)||sq(a)===sq(txt)):a.trim()===txt.trim());score(ok);const pts=ok?award(cur.id):0;render();$('wi').value=txt;
-  $('fbx').innerHTML=`<div class="fb ${ok?'':'no'}"><b>${ok?"To'g'ri!"+(pts?' +'+pts+' ball':''):"Noto'g'ri."}</b>${ok?'':`Siz yozdingiz: <i class="nt">${esc(txt)}</i>. `}To'g'ri javob: <b class="nt" style="display:inline;color:inherit">${esc(cur.o[0])}</b>${cur.o.length>1?` (yoki: <span class="nt">${cur.o.slice(1).map(esc).join(', ')}</span>)`:''}.<br>${exE(cur)?'<span class="nt xpl">'+esc(exE(cur))+'</span>':''}${ok?'':`<div style="margin-top:10px"><button class="btn g" id="fix" type="button">Javobim aslida to'g'ri edi</button></div>`}</div>`;
+  $('fbx').innerHTML=`<div class="fb ${ok?'':'no'}"><b>${ok?"To'g'ri!"+(pts?' +'+pts+' ball':''):"Noto'g'ri."}</b>${ok?'':`Siz yozdingiz: <i class="nt">${esc(txt)}</i>. `}To'g'ri javob: <b class="nt" style="display:inline;color:inherit">${esc(cur.o[0])}</b>${(L=>L.length?` (yoki: <span class="nt">${L.map(esc).join(', ')}</span>)`:'')(cur.o.slice(1).filter(x=>x[0]!=='~').slice(0,4))}.<br>${exE(cur)?'<span class="nt xpl">'+esc(exE(cur))+'</span>':''}${ok?'':`<div style="margin-top:10px"><button class="btn g" id="fix" type="button">Javobim aslida to'g'ri edi</button></div>`}</div>`;
   stats();$('nx').focus();
 }
 function refresh(){
